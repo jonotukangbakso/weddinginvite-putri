@@ -1077,6 +1077,22 @@
       }
     }
 
+    .wishes-status {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 1.65rem 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--ink-light-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .btn-gold-pill:disabled {
+      opacity: 0.72;
+      cursor: wait;
+      transform: none;
+    }
+
     .wish-card {
       padding: 1.45rem 1.4rem;
       display: flex;
@@ -1667,17 +1683,17 @@
           Doa restu Anda merupakan karunia terindah bagi kami. Namun apabila berkenan memberikan tanda kasih, dapat disalurkan melalui rekening berikut:
         </p>
 
-        <!-- Ganti nama bank, nomor rekening, dan atas nama sesuai data asli Anda -->
+        <!-- Data Rekening & E-Wallet -->
         <div class="gift-grid">
           <article class="glass-light bank-card reveal">
-            <span class="bank-badge">Bank BCA</span>
-            <p class="bank-number">1234567890</p>
-            <p class="bank-holder">a.n. Putri &amp; Padil</p>
+            <span class="bank-badge">Bank BRI</span>
+            <p class="bank-number">7255 0102 2114 530</p>
+            <p class="bank-holder">a.n. Diajeng Putri Erdiyanti</p>
             <button
               type="button"
               class="btn-copy-account"
-              data-copy="1234567890"
-              aria-label="Salin nomor rekening Bank BCA"
+              data-copy="725501022114530"
+              aria-label="Salin nomor rekening Bank BRI"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -1687,15 +1703,14 @@
             </button>
           </article>
 
-          <!-- Opsional: Rekening / E-Wallet kedua (hapus kartu ini jika hanya memakai 1 rekening) -->
           <article class="glass-light bank-card reveal">
             <span class="bank-badge">E-Wallet / DANA</span>
-            <p class="bank-number">081234567890</p>
-            <p class="bank-holder">a.n. Putri &amp; Padil</p>
+            <p class="bank-number">088211705216</p>
+            <p class="bank-holder">a.n. Diajeng Putri Erdiyanti</p>
             <button
               type="button"
               class="btn-copy-account"
-              data-copy="081234567890"
+              data-copy="088211705216"
               aria-label="Salin nomor E-Wallet DANA"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1928,13 +1943,179 @@
       };
     })();
 
-    // 6. RSVP Form (Simpan sementara di localStorage)
+    // =========================================================================
+    // KONFIGURASI GOOGLE SHEETS WEB APP (RSVP & KARTU UCAPAN)
+    // =========================================================================
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxRIcKWFlcEXwp_UoSwKpu6YQbYjZRtoC3KNZLcJftAyw6OSYAge4qM75aGw4yMG6l2ng/exec';
+
+    async function postToSheet(payload) {
+      const response = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload),
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+      });
+      if (!response.ok) {
+        throw new Error('Gagal mengirim data (' + response.status + ')');
+      }
+      return response;
+    }
+
+    // 6. Kartu Ucapan & Doa Restu (Ambil langsung dari Google Sheets)
+    const refreshWishes = (function initWishes() {
+      const form = document.getElementById('wish-form');
+      const nameInput = document.getElementById('wish-name');
+      const messageInput = document.getElementById('wish-message');
+      const submitBtn = document.getElementById('btn-submit-wish');
+      const notice = document.getElementById('wish-notice');
+      const grid = document.getElementById('wishes-grid');
+
+      function formatWishTime(raw) {
+        if (!raw) return '';
+        const parsed = new Date(raw);
+        if (isNaN(parsed.getTime())) return String(raw);
+        return new Intl.DateTimeFormat('id-ID', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        }).format(parsed);
+      }
+
+      function createWishElement(item) {
+        const article = document.createElement('article');
+        article.className = 'glass-dark wish-card';
+
+        const msg = document.createElement('p');
+        msg.className = 'wish-message';
+        msg.textContent = '“' + item.ucapan + '”';
+
+        const meta = document.createElement('div');
+        meta.className = 'wish-meta';
+
+        const author = document.createElement('span');
+        author.className = 'wish-author';
+        author.textContent = item.nama;
+
+        const time = document.createElement('span');
+        time.className = 'wish-time';
+        time.textContent = formatWishTime(item.waktu);
+
+        meta.appendChild(author);
+        if (time.textContent) meta.appendChild(time);
+        article.appendChild(msg);
+        article.appendChild(meta);
+        return article;
+      }
+
+      function renderStatus(text) {
+        grid.innerHTML = '';
+        const p = document.createElement('p');
+        p.className = 'glass-dark wishes-status';
+        p.textContent = text;
+        grid.appendChild(p);
+      }
+
+      async function loadWishes() {
+        renderStatus('Memuat ucapan & doa restu...');
+        try {
+          const res = await fetch(SCRIPT_URL);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+
+          const rawRows = Array.isArray(json)
+            ? json
+            : (json.data || json.rows || json.records || []);
+
+          let normalized = rawRows
+            .map(function (row) {
+              return {
+                nama: String(row.nama || row.Nama || row.name || '').trim(),
+                ucapan: String(row.ucapan || row.Ucapan || row.message || '').trim(),
+                waktu: row.timestamp || row.Timestamp || row.waktu || row.Waktu || row.createdAt || ''
+              };
+            })
+            .filter(function (item) {
+              return item.nama !== '' && item.ucapan !== '';
+            });
+
+          // Pastikan urutan terbaru di atas
+          if (normalized.length > 1) {
+            const firstTime = Date.parse(normalized[0].waktu);
+            const lastTime = Date.parse(normalized[normalized.length - 1].waktu);
+            if (isNaN(firstTime) || isNaN(lastTime) || lastTime >= firstTime) {
+              normalized = normalized.reverse();
+            }
+          }
+
+          if (normalized.length === 0) {
+            renderStatus('Belum ada ucapan. Jadilah yang pertama mengirimkan doa restu untuk Putri & Padil.');
+            return;
+          }
+
+          grid.innerHTML = '';
+          normalized.forEach(function (item) {
+            grid.appendChild(createWishElement(item));
+          });
+        } catch (err) {
+          renderStatus('Tidak dapat memuat ucapan saat ini. Silakan muat ulang halaman beberapa saat lagi.');
+        }
+      }
+
+      // Muat ucapan saat halaman dibuka
+      loadWishes();
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const nama = nameInput.value.trim();
+        const ucapan = messageInput.value.trim();
+
+        if (!nama) {
+          nameInput.focus();
+          return;
+        }
+        if (!ucapan) {
+          messageInput.focus();
+          return;
+        }
+
+        const btnSpan = submitBtn.querySelector('span');
+        const originalLabel = btnSpan ? btnSpan.textContent : 'Kirim Ucapan';
+        submitBtn.disabled = true;
+        if (btnSpan) btnSpan.textContent = 'Mengirim...';
+        notice.classList.remove('is-shown');
+
+        try {
+          await postToSheet({
+            nama: nama,
+            status: '',
+            jumlah: '',
+            ucapan: ucapan
+          });
+
+          form.reset();
+          notice.textContent = 'Terima kasih, ' + nama + '. Ucapan & doa restu Anda berhasil dikirim.';
+          notice.classList.add('is-shown');
+          await loadWishes();
+        } catch (err) {
+          notice.textContent = 'Maaf, terjadi kendala saat mengirim ucapan. Silakan coba lagi.';
+          notice.classList.add('is-shown');
+        } finally {
+          submitBtn.disabled = false;
+          if (btnSpan) btnSpan.textContent = originalLabel;
+        }
+      });
+
+      return loadWishes;
+    })();
+
+    // 7. RSVP Form (Kirim ke Google Sheets)
     (function initRSVP() {
-      const STORAGE_KEY = 'wedding_putri_padil_rsvp';
       const form = document.getElementById('rsvp-form');
       const nameInput = document.getElementById('rsvp-name');
       const guestsGroup = document.getElementById('rsvp-guests-group');
       const guestsSelect = document.getElementById('rsvp-guests');
+      const submitBtn = document.getElementById('btn-submit-rsvp');
       const notice = document.getElementById('rsvp-notice');
       const radios = form.querySelectorAll('input[name="attendance"]');
 
@@ -1948,52 +2129,48 @@
         radio.addEventListener('change', syncGuestVisibility);
       });
 
-      // Muat data RSVP sebelumnya jika ada di localStorage
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (saved && saved.name) {
-          nameInput.value = saved.name;
-          radios.forEach(function (r) { r.checked = r.value === saved.attendance; });
-          if (saved.guests) guestsSelect.value = String(saved.guests);
-          syncGuestVisibility();
-          notice.textContent = saved.attendance === 'Hadir'
-            ? 'Terima kasih, ' + saved.name + '. Konfirmasi kehadiran Anda (' + saved.guests + ' orang) telah tersimpan.'
-            : 'Terima kasih, ' + saved.name + '. Konfirmasi ketidakhadiran Anda telah kami catat.';
-          notice.classList.add('is-shown');
-        }
-      } catch (e) {}
-
-      form.addEventListener('submit', function (e) {
+      form.addEventListener('submit', async function (e) {
         e.preventDefault();
-        const name = nameInput.value.trim();
-        if (!name) {
+        const nama = nameInput.value.trim();
+        if (!nama) {
           nameInput.focus();
           return;
         }
-        const attendance = form.querySelector('input[name="attendance"]:checked').value;
-        const guests = attendance === 'Hadir' ? Number(guestsSelect.value) : 0;
+        const status = form.querySelector('input[name="attendance"]:checked').value;
+        const jumlah = status === 'Hadir' ? Number(guestsSelect.value) : 0;
 
-        const payload = {
-          name: name,
-          attendance: attendance,
-          guests: guests,
-          updatedAt: new Date().toISOString()
-        };
+        const btnSpan = submitBtn.querySelector('span');
+        const originalLabel = btnSpan ? btnSpan.textContent : 'Kirim Konfirmasi';
+        submitBtn.disabled = true;
+        if (btnSpan) btnSpan.textContent = 'Mengirim...';
+        notice.classList.remove('is-shown');
 
-        // Simpan sementara di localStorage
-        // Catatan: Untuk penyimpanan permanen, kirim `payload` via fetch() ke Google Sheets Apps Script atau Firebase Firestore di sini.
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-        } catch (err) {}
+          await postToSheet({
+            nama: nama,
+            status: status,
+            jumlah: jumlah,
+            ucapan: ''
+          });
 
-        notice.textContent = attendance === 'Hadir'
-          ? 'Terima kasih, ' + name + '. Konfirmasi kehadiran Anda (' + guests + ' orang) telah kami catat.'
-          : 'Terima kasih, ' + name + '. Doa restu Anda sangat berarti bagi kami.';
-        notice.classList.add('is-shown');
+          form.reset();
+          syncGuestVisibility();
+          notice.textContent = status === 'Hadir'
+            ? 'Terima kasih, ' + nama + '. Konfirmasi kehadiran Anda (' + jumlah + ' orang) berhasil dikirim.'
+            : 'Terima kasih, ' + nama + '. Konfirmasi ketidakhadiran Anda berhasil dicatat.';
+          notice.classList.add('is-shown');
+          refreshWishes();
+        } catch (err) {
+          notice.textContent = 'Maaf, terjadi kendala saat mengirim konfirmasi. Silakan coba lagi.';
+          notice.classList.add('is-shown');
+        } finally {
+          submitBtn.disabled = false;
+          if (btnSpan) btnSpan.textContent = originalLabel;
+        }
       });
     })();
 
-    // 7. Salin Nomor Rekening (Amplop Digital)
+    // 8. Salin Nomor Rekening (Amplop Digital)
     (function initCopyButtons() {
       const buttons = document.querySelectorAll('.btn-copy-account');
 
@@ -2035,132 +2212,6 @@
             onSuccess();
           }
         });
-      });
-    })();
-
-    // 8. Kartu Ucapan & Doa Restu (Simpan sementara di localStorage)
-    // =========================================================================
-    // CATATAN INTEGRASI BACKEND (OPSIONAL):
-    // Jika nanti ingin menyambungkan ke Google Sheets (Apps Script Web App)
-    // atau Firebase Firestore agar ucapan terlihat oleh semua tamu:
-    // - Saat halaman dimuat, ambil daftar ucapan dari endpoint / koleksi Firestore.
-    // - Saat form disubmit, kirim `{ name, message, time }` menggunakan fetch() POST
-    //   atau `addDoc(collection(db, "wishes"), newWish)` sebelum/bersamaan render UI.
-    // =========================================================================
-    (function initWishes() {
-      const STORAGE_KEY = 'wedding_putri_padil_wishes';
-      const form = document.getElementById('wish-form');
-      const nameInput = document.getElementById('wish-name');
-      const messageInput = document.getElementById('wish-message');
-      const notice = document.getElementById('wish-notice');
-      const grid = document.getElementById('wishes-grid');
-
-      const defaultWishes = [
-        {
-          name: 'Keluarga Besar Bekasi',
-          message: 'Barakallahu lakuma wa baraka ‘alaikuma wa jama’a bainakuma fi khair. Semoga Putri & Padil menjadi keluarga yang sakinah, mawaddah, warahmah.',
-          time: 'Ucapan Pembuka'
-        },
-        {
-          name: 'Raka & Dinda',
-          message: 'Selamat menempuh hidup baru untuk Putri & Padil! Semoga selalu dilimpahkan kebahagiaan, keberkahan, dan cinta yang tak pernah pudar.',
-          time: 'Ucapan Pembuka'
-        },
-        {
-          name: 'Nadia Putri',
-          message: 'Semoga segala persiapan menuju hari bahagia dilancarkan dan rumah tangga kalian senantiasa dipenuhi kehangatan serta ketenteraman.',
-          time: 'Ucapan Pembuka'
-        }
-      ];
-
-      function loadWishes() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-          if (Array.isArray(saved) && saved.length > 0) {
-            return saved;
-          }
-        } catch (e) {}
-        return defaultWishes.slice();
-      }
-
-      function saveWishes(list) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-        } catch (e) {}
-      }
-
-      function createWishElement(item) {
-        const article = document.createElement('article');
-        article.className = 'glass-dark wish-card';
-
-        const msg = document.createElement('p');
-        msg.className = 'wish-message';
-        msg.textContent = '“' + item.message + '”';
-
-        const meta = document.createElement('div');
-        meta.className = 'wish-meta';
-
-        const author = document.createElement('span');
-        author.className = 'wish-author';
-        author.textContent = item.name;
-
-        const time = document.createElement('span');
-        time.className = 'wish-time';
-        time.textContent = item.time || 'Baru saja';
-
-        meta.appendChild(author);
-        meta.appendChild(time);
-        article.appendChild(msg);
-        article.appendChild(meta);
-        return article;
-      }
-
-      let wishes = loadWishes();
-
-      function renderAll() {
-        grid.innerHTML = '';
-        wishes.forEach(function (item) {
-          grid.appendChild(createWishElement(item));
-        });
-      }
-
-      renderAll();
-
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const name = nameInput.value.trim();
-        const message = messageInput.value.trim();
-
-        if (!name) {
-          nameInput.focus();
-          return;
-        }
-        if (!message) {
-          messageInput.focus();
-          return;
-        }
-
-        const nowLabel = new Intl.DateTimeFormat('id-ID', {
-          day: 'numeric',
-          month: 'short',
-          hour: '2-digit',
-          minute: '2-digit'
-        }).format(new Date());
-
-        const newWish = {
-          name: name,
-          message: message,
-          time: nowLabel
-        };
-
-        // Masukkan ucapan baru di posisi paling atas
-        wishes.unshift(newWish);
-        saveWishes(wishes);
-        grid.insertBefore(createWishElement(newWish), grid.firstChild);
-
-        form.reset();
-        notice.textContent = 'Terima kasih atas ucapan dan doa restu Anda untuk Putri & Padil.';
-        notice.classList.add('is-shown');
       });
     })();
   </script>
