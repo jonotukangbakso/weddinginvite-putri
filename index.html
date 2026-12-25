@@ -813,7 +813,7 @@
     }
 
     /* ==========================================================================
-       SECTION 6 — AMPLOP DIGITAL / TANDA KASIH (BRI & DANA + SLOT LOGO IMG)
+       SECTION 6 — AMPLOP DIGITAL / TANDA KASIH (BRI & BCA)
        ========================================================================== */
     .gift-intro {
       font-size: 0.92rem;
@@ -1789,7 +1789,7 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 6: AMPLOP DIGITAL / TANDA KASIH (BRI & DANA + SLOT LOGO IMG)
+         SECTION 6: AMPLOP DIGITAL / TANDA KASIH (BRI & BCA)
          ==================================================================== -->
     <section id="hadiah" class="section surface-cream" data-surface="light" aria-labelledby="judul-hadiah">
       <div class="container">
@@ -1834,27 +1834,27 @@
             </button>
           </article>
 
-          <!-- Kartu E-Wallet DANA -->
+          <!-- Kartu Bank BCA -->
           <article class="glass-light bank-card reveal">
             <div class="bank-card-top">
               <div class="bank-logo-wrap">
                 <img
-                  src="assets/logo-dana.png"
-                  alt="Logo DANA"
+                  src="assets/logo-bca.png"
+                  alt="Logo Bank BCA"
                   class="bank-logo-img"
-                  onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';"
+                  onerror="if(!this.dataset.svgFallback){this.dataset.svgFallback='1';this.src='assets/logo-bca.svg';return;}this.style.display='none';this.nextElementSibling.style.display='inline-block';"
                 />
-                <span class="bank-logo-fallback">DANA</span>
+                <span class="bank-logo-fallback">BCA</span>
               </div>
-              <span class="bank-type">E-Wallet</span>
+              <span class="bank-type">Transfer Bank</span>
             </div>
-            <p class="bank-number">088211705216</p>
-            <p class="bank-holder">a.n. Diajeng Putri Erdiyanti</p>
+            <p class="bank-number">4860757422</p>
+            <p class="bank-holder">a.n. Padillah Ilham Abdullah</p>
             <button
               type="button"
               class="btn-copy-account"
-              data-copy="088211705216"
-              aria-label="Salin nomor E-Wallet DANA"
+              data-copy="4860757422"
+              aria-label="Salin nomor rekening Bank BCA"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
