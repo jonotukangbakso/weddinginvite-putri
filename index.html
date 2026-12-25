@@ -1538,8 +1538,8 @@
 </head>
 <body>
 
-  <!-- Background Music (Relative Path for GitHub Pages) -->
-  <audio id="bg-music" src="assets/backsound.mp3" loop preload="auto"></audio>
+  <!-- Background Music: "Romantic" by Francisco Alvear (Mixkit Royalty Free) -->
+  <audio id="bg-music" src="assets/backsound.mp3" loop preload="auto" playsinline></audio>
 
   <!-- Floating Liquid Glass Music Play/Pause Button -->
   <button
@@ -2110,7 +2110,7 @@
       function removeFallbackListeners() {
         window.removeEventListener('click', handleFirstInteraction);
         window.removeEventListener('touchstart', handleFirstInteraction);
-        window.removeEventListener('scroll', handleFirstInteraction);
+        window.removeEventListener('pointerdown', handleFirstInteraction);
       }
 
       function tryPlayMusic() {
@@ -2141,7 +2141,7 @@
         tryPlayMusic();
       }
 
-      // Langsung putar saat tombol "Buka Undangan" diklik
+      // Jalankan audio.play() secara sinkron saat tombol "Buka Undangan" diklik
       if (openBtn) {
         openBtn.addEventListener('click', function () {
           userManuallyPaused = false;
@@ -2149,10 +2149,10 @@
         });
       }
 
-      // Fallback sekali jalan jika tamu langsung menyentuh layar / scroll
+      // Fallback sekali jalan pada sentuhan/interaksi pertama (click, touchstart, pointerdown)
       window.addEventListener('click', handleFirstInteraction, { passive: true });
       window.addEventListener('touchstart', handleFirstInteraction, { passive: true });
-      window.addEventListener('scroll', handleFirstInteraction, { passive: true });
+      window.addEventListener('pointerdown', handleFirstInteraction, { passive: true });
 
       // Tombol kontrol Play/Pause mengambang
       toggleBtn.addEventListener('click', function (e) {
