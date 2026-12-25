@@ -6,7 +6,7 @@
   <title>Undangan Pernikahan — Putri &amp; Padil | 15 Januari 2027</title>
   <meta name="description" content="Undangan Pernikahan Diajeng Putri Erdiyanti &amp; Padillah Ilham Abdullah — Jumat, 15 Januari 2027 pukul 07.00 WIB di Jalan Lapangan Kobra RT 002 RW 005." />
   <meta name="theme-color" content="#6E0D1B" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236E0D1B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23C5A467' font-size='34'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236E0D1B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF7F5' font-family='Georgia,serif' font-size='30'%3EP%3C/text%3E%3C/svg%3E" />
 
   <!-- Open Graph / Social Share (relative path for GitHub Pages compatibility) -->
   <meta property="og:title" content="Undangan Pernikahan — Putri &amp; Padil" />
@@ -21,36 +21,36 @@
 
   <style>
     /* ==========================================================================
-       DESIGN TOKENS — EDITORIAL LUXURY MINIMALIST (CRIMSON BOLD MODERN)
+       DESIGN TOKENS — FLAT EDITORIAL MINIMALIST (CRIMSON & IVORY)
        ========================================================================== */
     :root {
       --crimson-dark: #6E0D1B;
-      --crimson-deep: #4A0711;
-      --crimson-accent: #A41623;
-      --cream-bg: #FDF8F6;
-      --cream-muted: #F4EAE5;
+      --crimson-deep: #520914;
+      --crimson-accent: #8F1524;
 
-      /* Muted Gold Palette (refined, understated luxury) */
-      --gold-muted: #C5A467;
-      --gold-soft: #E0CAA0;
-      --gold-deep: #967741;
-      --gold-hairline: rgba(197, 164, 103, 0.32);
-      --gold-hairline-strong: rgba(197, 164, 103, 0.52);
-      --gold-gradient: linear-gradient(135deg, #B59357 0%, #D6BC88 52%, #A6854B 100%);
-      --gold-line: linear-gradient(90deg, rgba(197, 164, 103, 0) 0%, rgba(197, 164, 103, 0.65) 50%, rgba(197, 164, 103, 0) 100%);
+      --ivory: #FAF7F5;
+      --ivory-pure: #FFFFFF;
+      --ivory-subtle: #F2ECE9;
 
-      --ink-dark: #2B0B10;
-      --ink-muted: #6C4D52;
-      --ink-light: #FDF8F6;
-      --ink-light-muted: rgba(253, 248, 246, 0.78);
+      --charcoal: #201C1D;
+      --stone: #6D6467;
+      --stone-light: rgba(250, 247, 245, 0.72);
+      --stone-faint: rgba(250, 247, 245, 0.48);
+
+      /* Flat neutral subtle borders (no gold) */
+      --border-on-dark: rgba(250, 247, 245, 0.16);
+      --border-on-dark-strong: rgba(250, 247, 245, 0.36);
+      --border-on-light: rgba(32, 28, 29, 0.12);
+      --border-on-light-strong: rgba(32, 28, 29, 0.24);
 
       --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
       --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-      --radius-md: 16px;
-      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
       --radius-pill: 9999px;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-magnetic: cubic-bezier(0.22, 1.22, 0.36, 1);
     }
 
     /* ==========================================================================
@@ -72,8 +72,8 @@
 
     body {
       font-family: var(--font-body);
-      color: var(--ink-dark);
-      background-color: var(--cream-bg);
+      color: var(--charcoal);
+      background-color: var(--ivory);
       line-height: 1.7;
       overflow-x: hidden;
     }
@@ -99,53 +99,35 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: clamp(5rem, 11vh, 7.5rem) 1.5rem calc(clamp(5.5rem, 11vh, 7.5rem) + 1.5rem);
+      padding: clamp(5rem, 11vh, 7.5rem) 1.5rem calc(clamp(5.75rem, 11vh, 7.75rem) + 1.5rem);
       overflow: hidden;
     }
 
-    /* Cream surface with delicate diagonal muted-gold hairline pattern */
     .surface-cream {
-      background-color: var(--cream-bg);
+      background-color: var(--ivory);
       background-image:
         repeating-linear-gradient(
           -45deg,
-          rgba(197, 164, 103, 0.07) 0px,
-          rgba(197, 164, 103, 0.07) 1px,
+          rgba(32, 28, 29, 0.026) 0px,
+          rgba(32, 28, 29, 0.026) 1px,
           transparent 1px,
-          transparent 26px
-        ),
-        radial-gradient(circle at 14% 16%, rgba(197, 164, 103, 0.07), transparent 48%),
-        radial-gradient(circle at 86% 84%, rgba(164, 22, 35, 0.05), transparent 50%);
-      color: var(--ink-dark);
+          transparent 28px
+        );
+      color: var(--charcoal);
     }
 
-    /* Deep Crimson Bold Modern velvet surface */
     .surface-crimson {
       background-color: var(--crimson-dark);
       background-image:
-        repeating-linear-gradient(
-          -45deg,
-          rgba(197, 164, 103, 0.04) 0px,
-          rgba(197, 164, 103, 0.04) 1px,
-          transparent 1px,
-          transparent 28px
-        ),
-        radial-gradient(ellipse at 50% 18%, rgba(164, 22, 35, 0.58) 0%, rgba(110, 13, 27, 0.94) 56%, #4A0711 100%);
-      color: var(--ink-light);
+        radial-gradient(ellipse at 50% 15%, rgba(143, 21, 36, 0.42) 0%, rgba(110, 13, 27, 0.96) 58%, var(--crimson-deep) 100%);
+      color: var(--ivory);
     }
 
     .surface-crimson-alt {
-      background-color: var(--crimson-dark);
+      background-color: var(--crimson-deep);
       background-image:
-        repeating-linear-gradient(
-          -45deg,
-          rgba(197, 164, 103, 0.045) 0px,
-          rgba(197, 164, 103, 0.045) 1px,
-          transparent 1px,
-          transparent 28px
-        ),
-        radial-gradient(ellipse at 50% 48%, rgba(164, 22, 35, 0.62) 0%, #6E0D1B 60%, #4A0711 100%);
-      color: var(--ink-light);
+        radial-gradient(ellipse at 50% 45%, rgba(110, 13, 27, 0.72) 0%, var(--crimson-deep) 78%);
+      color: var(--ivory);
     }
 
     .container {
@@ -158,9 +140,9 @@
     }
 
     /* ==========================================================================
-       MINIMALIST ORNAMENTAL HEADER (1px hairline + muted gold star ✦)
+       CLEAN TYPOGRAPHIC SECTION HEADER (NO SPARKLE ICONS)
        ========================================================================== */
-    .ornamental-header {
+    .section-header {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -168,77 +150,58 @@
       margin-bottom: clamp(2.25rem, 5vh, 3.25rem);
     }
 
-    .ornament-line-wrap {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.85rem;
-      width: min(220px, 70%);
-    }
-
-    .ornament-line {
-      flex: 1;
+    .header-rule {
+      width: 44px;
       height: 1px;
-      background: var(--gold-line);
+      background-color: var(--border-on-dark-strong);
     }
 
-    .ornament-star {
-      font-size: 0.78rem;
-      line-height: 1;
-      background: var(--gold-gradient);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+    .surface-cream .header-rule {
+      background-color: var(--border-on-light-strong);
     }
 
     .section-kicker {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 500;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--gold-soft);
+      color: var(--stone-light);
     }
 
     .surface-cream .section-kicker {
-      color: var(--gold-deep);
+      color: var(--stone);
     }
 
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(2.1rem, 6.2vw, 3rem);
+      font-size: clamp(2.15rem, 6.2vw, 3rem);
       font-weight: 500;
       line-height: 1.14;
-      letter-spacing: 0.015em;
+      letter-spacing: 0.01em;
     }
 
     .surface-crimson .section-title,
     .surface-crimson-alt .section-title {
-      color: var(--cream-bg);
+      color: var(--ivory);
     }
 
     .surface-cream .section-title {
-      color: var(--crimson-dark);
+      color: var(--charcoal);
     }
 
     /* ==========================================================================
-       LIGHT GLASSMORPHISM CARDS (1px muted-gold hairline)
+       FLAT EDITORIAL CARDS (SUBTLE 1px HAIRLINE, NO GOLD)
        ========================================================================== */
-    .glass-dark {
-      background: rgba(253, 248, 246, 0.075);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--gold-hairline);
+    .card-dark {
+      background: rgba(250, 247, 245, 0.055);
+      border: 1px solid var(--border-on-dark);
       border-radius: var(--radius-lg);
-      box-shadow: 0 18px 44px rgba(34, 3, 8, 0.24);
     }
 
-    .glass-light {
-      background: rgba(255, 253, 251, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--gold-hairline);
+    .card-light {
+      background: var(--ivory-pure);
+      border: 1px solid var(--border-on-light);
       border-radius: var(--radius-lg);
-      box-shadow: 0 14px 36px rgba(110, 13, 27, 0.06);
     }
 
     /* ==========================================================================
@@ -253,19 +216,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       margin: 0 auto 2rem;
       border-radius: 50%;
-      border: 1px solid var(--gold-hairline-strong);
-      background: rgba(253, 248, 246, 0.05);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-on-dark-strong);
+      background: transparent;
       font-family: var(--font-display);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 500;
       letter-spacing: 0.08em;
-      color: var(--gold-soft);
+      color: var(--ivory);
     }
 
     .hero-header {
@@ -277,8 +238,8 @@
       font-size: clamp(3.35rem, 12.5vw, 5.5rem);
       font-weight: 500;
       line-height: 1.02;
-      letter-spacing: 0.015em;
-      color: var(--cream-bg);
+      letter-spacing: 0.01em;
+      color: var(--ivory);
       margin-bottom: 0.9rem;
     }
 
@@ -287,10 +248,7 @@
       font-style: italic;
       font-weight: 400;
       margin: 0 0.1em;
-      background: var(--gold-gradient);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: var(--stone-light);
     }
 
     .hero-fullname {
@@ -298,11 +256,11 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 0.3rem 0.65rem;
+      gap: 0.3rem 0.7rem;
       font-size: clamp(0.84rem, 2.5vw, 0.94rem);
       font-weight: 300;
       letter-spacing: 0.1em;
-      color: var(--ink-light-muted);
+      color: var(--stone-light);
       margin-bottom: 2.6rem;
     }
 
@@ -310,9 +268,8 @@
       white-space: nowrap;
     }
 
-    .hero-fullname .name-star {
-      color: var(--gold-muted);
-      font-size: 0.72rem;
+    .hero-fullname .name-sep {
+      color: var(--stone-faint);
     }
 
     .hero-summary {
@@ -325,7 +282,7 @@
       font-size: 0.68rem;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--gold-soft);
+      color: var(--stone-light);
       font-weight: 500;
     }
 
@@ -333,7 +290,7 @@
       font-family: var(--font-display);
       font-size: clamp(1.65rem, 5.2vw, 2.2rem);
       font-weight: 500;
-      color: var(--cream-bg);
+      color: var(--ivory);
       letter-spacing: 0.02em;
       margin: 0.4rem 0 0.45rem;
     }
@@ -341,38 +298,51 @@
     .hero-date-sub {
       font-size: 0.86rem;
       font-weight: 300;
-      color: var(--ink-light-muted);
+      color: var(--stone-light);
     }
 
-    /* Muted Gold Pill Button */
-    .btn-gold-pill {
+    /* Flat Primary Pill Buttons */
+    .btn-primary-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.6rem;
       padding: 0.92rem 2.1rem;
       border-radius: var(--radius-pill);
-      background: var(--gold-gradient);
-      color: #2D060C;
+      background-color: var(--ivory);
+      color: var(--charcoal);
       font-family: var(--font-body);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      border: 1px solid rgba(255, 248, 232, 0.35);
-      box-shadow: 0 10px 24px rgba(34, 3, 8, 0.22);
-      transition: transform 0.32s var(--ease-out), box-shadow 0.32s var(--ease-out), filter 0.32s ease;
+      border: 1px solid transparent;
+      transition: transform 0.28s var(--ease-out), background-color 0.25s ease, opacity 0.25s ease;
       cursor: pointer;
     }
 
-    .btn-gold-pill:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(34, 3, 8, 0.3);
-      filter: brightness(1.04);
+    .btn-primary-pill:hover {
+      transform: translateY(-1px);
+      background-color: var(--ivory-pure);
     }
 
-    .btn-gold-pill:active {
+    .btn-primary-pill:active {
       transform: translateY(0);
+    }
+
+    .btn-primary-pill:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+
+    .surface-cream .btn-primary-pill {
+      background-color: var(--crimson-dark);
+      color: var(--ivory);
+    }
+
+    .surface-cream .btn-primary-pill:hover {
+      background-color: var(--crimson-accent);
     }
 
     .hero-cta-wrap {
@@ -387,16 +357,16 @@
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
       font-size: 0.68rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: rgba(224, 202, 160, 0.7);
+      color: var(--stone-faint);
       animation: floatCue 2.8s ease-in-out infinite;
     }
 
     @keyframes floatCue {
-      0%, 100% { transform: translateY(0); opacity: 0.65; }
+      0%, 100% { transform: translateY(0); opacity: 0.6; }
       50% { transform: translateY(5px); opacity: 1; }
     }
 
@@ -415,7 +385,7 @@
     .greeting-text {
       font-size: 0.92rem;
       font-weight: 400;
-      color: var(--ink-muted);
+      color: var(--stone);
       max-width: 470px;
       margin: 0 auto 2.5rem;
     }
@@ -431,12 +401,12 @@
     .person-card {
       width: 100%;
       padding: clamp(1.9rem, 5vw, 2.4rem) clamp(1.5rem, 4.5vw, 2.25rem);
-      transition: transform 0.35s var(--ease-out), border-color 0.35s ease;
+      transition: transform 0.3s var(--ease-out), border-color 0.3s ease;
     }
 
     .person-card:hover {
       transform: translateY(-2px);
-      border-color: var(--gold-hairline-strong);
+      border-color: var(--border-on-light-strong);
     }
 
     .person-role {
@@ -444,7 +414,7 @@
       font-weight: 600;
       letter-spacing: 0.26em;
       text-transform: uppercase;
-      color: var(--crimson-accent);
+      color: var(--crimson-dark);
       margin-bottom: 0.55rem;
     }
 
@@ -453,8 +423,8 @@
       font-size: clamp(1.95rem, 6vw, 2.55rem);
       font-weight: 600;
       line-height: 1.14;
-      color: var(--crimson-dark);
-      margin-bottom: 0.5rem;
+      color: var(--charcoal);
+      margin-bottom: 0.45rem;
     }
 
     .person-nickname {
@@ -463,58 +433,48 @@
       font-weight: 500;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--gold-deep);
+      color: var(--stone);
       margin-bottom: 1.1rem;
     }
 
     .person-divider {
-      width: 56px;
+      width: 44px;
       height: 1px;
-      background: var(--gold-line);
+      background-color: var(--border-on-light-strong);
       margin: 0 auto 1.1rem;
     }
 
     .person-parents-label {
       font-size: 0.78rem;
-      color: var(--ink-muted);
+      color: var(--stone);
       margin-bottom: 0.25rem;
     }
 
     .person-parents {
       font-size: 0.94rem;
       font-weight: 500;
-      color: var(--ink-dark);
+      color: var(--charcoal);
     }
 
     .couple-ampersand {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.9rem;
       font-family: var(--font-display);
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       font-style: italic;
-      font-weight: 500;
-      color: var(--crimson-accent);
+      font-weight: 400;
+      color: var(--stone);
       line-height: 1;
-      margin: 0.2rem 0;
-    }
-
-    .couple-ampersand span {
-      font-size: 0.72rem;
-      font-style: normal;
-      color: var(--gold-muted);
+      margin: 0.15rem 0;
     }
 
     .verse-quote {
       margin-top: 2.75rem;
       padding: 1.65rem 1.5rem;
-      border-top: 1px solid var(--gold-hairline);
-      border-bottom: 1px solid var(--gold-hairline);
+      border-top: 1px solid var(--border-on-light);
+      border-bottom: 1px solid var(--border-on-light);
       font-family: var(--font-display);
       font-size: 1.12rem;
       font-style: italic;
-      color: var(--ink-muted);
+      color: var(--stone);
       line-height: 1.6;
     }
 
@@ -527,11 +487,11 @@
       font-weight: 600;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--crimson-accent);
+      color: var(--crimson-dark);
     }
 
     /* ==========================================================================
-       SECTION 3 — GALERI 2 FOTO MEMPELAI (2:3 PROPORTIONAL, NO CLIPPING)
+       SECTION 3 — GALERI 2 FOTO MEMPELAI (2:3 PROPORTIONAL)
        ========================================================================== */
     .gallery-grid {
       display: grid;
@@ -557,13 +517,13 @@
 
     .photo-card {
       padding: 0.7rem 0.7rem 1.05rem;
-      transition: transform 0.4s var(--ease-out), border-color 0.35s ease;
+      transition: transform 0.35s var(--ease-out), border-color 0.3s ease;
       cursor: pointer;
     }
 
     .photo-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold-hairline-strong);
+      transform: translateY(-3px);
+      border-color: var(--border-on-dark-strong);
     }
 
     .photo-frame {
@@ -571,8 +531,7 @@
       width: 100%;
       aspect-ratio: 2 / 3;
       overflow: hidden;
-      border-radius: 15px;
-      border: 1px solid rgba(197, 164, 103, 0.24);
+      border-radius: 13px;
       background-color: var(--crimson-deep);
     }
 
@@ -581,42 +540,32 @@
       height: 100%;
       object-fit: cover;
       object-position: center 15%;
-      transition: transform 0.65s var(--ease-out);
+      transition: transform 0.6s var(--ease-out);
     }
 
     .photo-card:hover .photo-frame img {
-      transform: scale(1.035);
+      transform: scale(1.03);
     }
 
     .photo-caption {
       margin-top: 0.9rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
       font-family: var(--font-display);
       font-size: 1.05rem;
       font-style: italic;
-      color: var(--gold-soft);
+      color: var(--stone-light);
       letter-spacing: 0.03em;
-    }
-
-    .photo-caption span {
-      font-style: normal;
-      font-size: 0.65rem;
-      color: var(--gold-muted);
     }
 
     .gallery-note {
       margin-top: 1.85rem;
       font-size: 0.78rem;
       font-weight: 300;
-      color: rgba(224, 202, 160, 0.8);
+      color: var(--stone-faint);
       letter-spacing: 0.06em;
     }
 
     /* ==========================================================================
-       SECTION 4 — WAKTU & ACARA (GLASSMORPHIC CARD + COUNTDOWN)
+       SECTION 4 — WAKTU & ACARA + COUNTDOWN
        ========================================================================== */
     .event-card {
       padding: clamp(2rem, 5.5vw, 2.85rem) clamp(1.5rem, 5vw, 2.5rem);
@@ -628,7 +577,7 @@
       font-weight: 500;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--gold-soft);
+      color: var(--stone-light);
       margin-bottom: 1rem;
     }
 
@@ -636,7 +585,7 @@
       font-family: var(--font-display);
       font-size: clamp(2.1rem, 6.8vw, 2.9rem);
       font-weight: 600;
-      color: var(--cream-bg);
+      color: var(--ivory);
       line-height: 1.12;
       margin-bottom: 0.85rem;
     }
@@ -645,21 +594,21 @@
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      padding: 0.5rem 1.25rem;
+      padding: 0.48rem 1.2rem;
       border-radius: var(--radius-pill);
-      background: rgba(197, 164, 103, 0.12);
-      border: 1px solid var(--gold-hairline);
-      color: var(--gold-soft);
-      font-size: 0.88rem;
-      font-weight: 500;
+      background: transparent;
+      border: 1px solid var(--border-on-dark-strong);
+      color: var(--ivory);
+      font-size: 0.86rem;
+      font-weight: 400;
       letter-spacing: 0.04em;
       margin-bottom: 1.65rem;
     }
 
     .event-divider {
-      width: 55%;
+      width: 48px;
       height: 1px;
-      background: var(--gold-line);
+      background-color: var(--border-on-dark);
       margin: 0 auto 1.65rem;
     }
 
@@ -668,19 +617,18 @@
       font-weight: 500;
       letter-spacing: 0.26em;
       text-transform: uppercase;
-      color: var(--gold-soft);
+      color: var(--stone-light);
       margin-bottom: 0.45rem;
     }
 
     .event-location-text {
       font-size: 1rem;
       font-weight: 400;
-      color: var(--cream-bg);
+      color: var(--ivory);
       max-width: 390px;
       margin: 0 auto;
     }
 
-    /* Countdown */
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -699,44 +647,42 @@
       font-size: clamp(1.7rem, 5.5vw, 2.25rem);
       font-weight: 600;
       line-height: 1;
-      color: var(--gold-soft);
+      color: var(--ivory);
       margin-bottom: 0.35rem;
     }
 
     .countdown-label {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 500;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--ink-light-muted);
+      color: var(--stone-light);
     }
 
-    .btn-outline-gold {
+    .btn-outline-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.55rem;
       padding: 0.82rem 1.65rem;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--gold-hairline-strong);
-      background: rgba(253, 248, 246, 0.05);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: var(--gold-soft);
-      font-size: 0.78rem;
+      border: 1px solid var(--border-on-dark-strong);
+      background: transparent;
+      color: var(--ivory);
+      font-size: 0.76rem;
       font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      transition: background 0.3s ease, transform 0.3s var(--ease-out);
+      transition: background-color 0.25s ease, transform 0.25s var(--ease-out);
     }
 
-    .btn-outline-gold:hover {
-      background: rgba(197, 164, 103, 0.16);
-      transform: translateY(-2px);
+    .btn-outline-pill:hover {
+      background-color: rgba(250, 247, 245, 0.1);
+      transform: translateY(-1px);
     }
 
     /* ==========================================================================
-       SECTION 5 — LOKASI / GOOGLE MAPS & PENUTUP
+       SECTION 5 — LOKASI / GOOGLE MAPS
        ========================================================================== */
     .address-box {
       margin-bottom: 1.75rem;
@@ -746,27 +692,23 @@
       font-family: var(--font-display);
       font-size: clamp(1.5rem, 4.8vw, 1.95rem);
       font-weight: 600;
-      color: var(--crimson-dark);
+      color: var(--charcoal);
       line-height: 1.25;
       margin-bottom: 0.4rem;
     }
 
     .address-note {
       font-size: 0.88rem;
-      color: var(--ink-muted);
+      color: var(--stone);
     }
 
-    /* Aesthetic Google Maps Container: 16px radius, 1px muted-gold hairline, subtle warm sepia */
     .map-container {
       position: relative;
       width: 100%;
       border-radius: 16px;
-      border: 1px solid var(--gold-hairline-strong);
+      border: 1px solid var(--border-on-light-strong);
       padding: 8px;
-      background: rgba(255, 253, 251, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 16px 40px rgba(110, 13, 27, 0.1);
+      background: var(--ivory-pure);
       margin-bottom: 1.85rem;
       overflow: hidden;
     }
@@ -777,7 +719,7 @@
       height: clamp(270px, 40vh, 355px);
       border-radius: 10px;
       overflow: hidden;
-      background-color: var(--cream-muted);
+      background-color: var(--ivory-subtle);
     }
 
     .map-iframe {
@@ -785,13 +727,13 @@
       height: 100%;
       border: 0;
       display: block;
-      filter: sepia(0.24) saturate(0.86) contrast(1.02) brightness(0.98) hue-rotate(-8deg);
-      transition: filter 0.4s ease;
+      filter: grayscale(0.28) contrast(1.02) brightness(0.98);
+      transition: filter 0.35s ease;
     }
 
     .map-container:hover .map-iframe,
     .map-container:focus-within .map-iframe {
-      filter: sepia(0.1) saturate(0.95) contrast(1.02) brightness(0.99);
+      filter: grayscale(0.05) contrast(1.02);
     }
 
     .map-cta-wrap {
@@ -799,7 +741,7 @@
     }
 
     /* ==========================================================================
-       SHARED EDITORIAL FORM STYLES (RSVP & KARTU UCAPAN)
+       SHARED EDITORIAL FORM STYLES & RSVP TOGGLE (GLASSMORPHISM vs STROKE)
        ========================================================================== */
     .form-card {
       padding: clamp(1.75rem, 5vw, 2.5rem) clamp(1.35rem, 4.5vw, 2.25rem);
@@ -807,53 +749,49 @@
     }
 
     .form-group {
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.3rem;
     }
 
     .form-label {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 500;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--gold-soft);
-      margin-bottom: 0.5rem;
-    }
-
-    .surface-cream .form-label {
-      color: var(--gold-deep);
+      color: var(--stone-light);
+      margin-bottom: 0.55rem;
     }
 
     .form-input,
     .form-select,
     .form-textarea {
       width: 100%;
-      padding: 0.85rem 1rem;
+      padding: 0.88rem 1rem;
       border-radius: 12px;
-      border: 1px solid var(--gold-hairline);
-      background: rgba(253, 248, 246, 0.06);
-      color: var(--cream-bg);
+      border: 1px solid var(--border-on-dark);
+      background: rgba(250, 247, 245, 0.05);
+      color: var(--ivory);
       font-family: var(--font-body);
       font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.25s ease, background 0.25s ease;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
     }
 
     .form-input::placeholder,
     .form-textarea::placeholder {
-      color: rgba(253, 248, 246, 0.45);
+      color: rgba(250, 247, 245, 0.42);
     }
 
     .form-input:focus,
     .form-select:focus,
     .form-textarea:focus {
-      border-color: var(--gold-soft);
-      background: rgba(253, 248, 246, 0.1);
+      border-color: var(--ivory);
+      background: rgba(250, 247, 245, 0.09);
     }
 
     .form-select option {
       background-color: var(--crimson-deep);
-      color: var(--cream-bg);
+      color: var(--ivory);
     }
 
     .form-textarea {
@@ -862,67 +800,80 @@
       line-height: 1.6;
     }
 
-    .surface-cream .form-input,
-    .surface-cream .form-select,
-    .surface-cream .form-textarea {
-      background: rgba(255, 253, 251, 0.82);
-      color: var(--ink-dark);
-      border-color: var(--gold-hairline-strong);
-    }
-
-    .surface-cream .form-input::placeholder,
-    .surface-cream .form-textarea::placeholder {
-      color: rgba(108, 77, 82, 0.55);
-    }
-
-    .surface-cream .form-input:focus,
-    .surface-cream .form-select:focus,
-    .surface-cream .form-textarea:focus {
-      border-color: var(--crimson-accent);
-      background: #FFFFFF;
-    }
-
-    /* Segmented Radio Options for RSVP */
-    .rsvp-radio-group {
+    /* RSVP Toggle:
+       - Hadir (aktif): Soft Glassmorphism (backdrop-filter: blur + translucent fill)
+       - Tidak Hadir (atau tidak aktif): Clean Stroke / Outline Only */
+    .rsvp-toggle-group {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
 
-    .rsvp-radio-option {
+    .rsvp-toggle-option {
       position: relative;
       cursor: pointer;
     }
 
-    .rsvp-radio-option input {
+    .rsvp-toggle-option input {
       position: absolute;
       opacity: 0;
       pointer-events: none;
     }
 
-    .rsvp-radio-pill {
+    .rsvp-toggle-card {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      padding: 0.82rem 0.75rem;
-      border-radius: 12px;
-      border: 1px solid var(--gold-hairline);
-      background: rgba(253, 248, 246, 0.05);
-      color: var(--ink-light-muted);
-      font-size: 0.86rem;
-      font-weight: 500;
-      transition: all 0.25s var(--ease-out);
+      gap: 0.2rem;
+      padding: 1rem 0.85rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-on-dark-strong);
+      background: transparent;
+      color: var(--stone-light);
+      text-align: center;
+      transition: background-color 0.28s var(--ease-out),
+                  border-color 0.28s var(--ease-out),
+                  color 0.28s var(--ease-out),
+                  backdrop-filter 0.28s ease,
+                  box-shadow 0.28s ease,
+                  transform 0.22s var(--ease-out);
     }
 
-    .rsvp-radio-option input:checked + .rsvp-radio-pill {
-      background: rgba(197, 164, 103, 0.2);
-      border-color: var(--gold-soft);
-      color: var(--cream-bg);
+    .rsvp-toggle-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
     }
 
-    .rsvp-radio-option input:focus-visible + .rsvp-radio-pill {
-      outline: 2px solid var(--gold-soft);
+    .rsvp-toggle-sub {
+      font-size: 0.72rem;
+      font-weight: 300;
+      opacity: 0.78;
+    }
+
+    /* Opsi Hadir saat dipilih: efek Glassmorphism lembut */
+    .rsvp-toggle-option.is-attend input:checked + .rsvp-toggle-card {
+      background: rgba(250, 247, 245, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-color: rgba(250, 247, 245, 0.58);
+      color: var(--ivory);
+      box-shadow: 0 10px 26px rgba(24, 2, 6, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    /* Opsi Tidak Hadir: tetap murni gaya Stroke / Outline saja tanpa fill tebal */
+    .rsvp-toggle-option.is-decline input:checked + .rsvp-toggle-card {
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 1.5px solid var(--ivory);
+      color: var(--ivory);
+      box-shadow: none;
+    }
+
+    .rsvp-toggle-option input:focus-visible + .rsvp-toggle-card {
+      outline: 2px solid var(--ivory);
       outline-offset: 2px;
     }
 
@@ -931,7 +882,7 @@
       text-align: center;
     }
 
-    .form-submit-wrap .btn-gold-pill {
+    .form-submit-wrap .btn-primary-pill {
       width: 100%;
     }
 
@@ -939,9 +890,9 @@
       margin-top: 1.25rem;
       padding: 0.95rem 1.15rem;
       border-radius: 12px;
-      border: 1px solid var(--gold-hairline-strong);
-      background: rgba(197, 164, 103, 0.14);
-      color: var(--gold-soft);
+      border: 1px solid var(--border-on-dark-strong);
+      background: rgba(250, 247, 245, 0.08);
+      color: var(--ivory);
       font-size: 0.86rem;
       line-height: 1.55;
       text-align: center;
@@ -953,22 +904,17 @@
       animation: fadeNotice 0.35s var(--ease-out);
     }
 
-    .surface-cream .form-notice {
-      background: rgba(197, 164, 103, 0.14);
-      color: var(--crimson-dark);
-    }
-
     @keyframes fadeNotice {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     /* ==========================================================================
-       SECTION 7 — AMPLOP DIGITAL / TANDA KASIH
+       SECTION 7 — AMPLOP DIGITAL / TANDA KASIH (LOGO BRI & DANA)
        ========================================================================== */
     .gift-intro {
       font-size: 0.92rem;
-      color: var(--ink-muted);
+      color: var(--stone);
       max-width: 470px;
       margin: -0.75rem auto 2.25rem;
     }
@@ -982,40 +928,54 @@
     }
 
     .bank-card {
-      padding: clamp(1.65rem, 4.8vw, 2.2rem) clamp(1.4rem, 4.5vw, 2rem);
-      text-align: center;
-      transition: transform 0.35s var(--ease-out), border-color 0.35s ease;
+      padding: clamp(1.5rem, 4.5vw, 2rem) clamp(1.4rem, 4.5vw, 2rem);
+      text-align: left;
+      transition: transform 0.3s var(--ease-out), border-color 0.3s ease;
     }
 
     .bank-card:hover {
       transform: translateY(-2px);
-      border-color: var(--gold-hairline-strong);
+      border-color: var(--border-on-light-strong);
     }
 
-    .bank-badge {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.26em;
+    .bank-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-on-light);
+    }
+
+    .bank-logo {
+      height: 28px;
+      width: auto;
+      display: block;
+    }
+
+    .bank-type {
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--crimson-accent);
-      margin-bottom: 0.65rem;
+      color: var(--stone);
     }
 
     .bank-number {
       font-family: var(--font-display);
-      font-size: clamp(1.75rem, 5.8vw, 2.25rem);
+      font-size: clamp(1.65rem, 5.5vw, 2.15rem);
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       font-variant-numeric: tabular-nums;
-      color: var(--crimson-dark);
-      margin-bottom: 0.35rem;
+      color: var(--charcoal);
+      margin-bottom: 0.3rem;
       word-break: break-all;
     }
 
     .bank-holder {
       font-size: 0.88rem;
-      color: var(--ink-muted);
+      color: var(--stone);
       margin-bottom: 1.35rem;
     }
 
@@ -1024,30 +984,31 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 0.72rem 1.45rem;
+      width: 100%;
+      padding: 0.78rem 1.35rem;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--gold-hairline-strong);
-      background: rgba(255, 253, 251, 0.85);
-      color: var(--crimson-dark);
+      border: 1px solid var(--border-on-light-strong);
+      background: var(--ivory);
+      color: var(--charcoal);
       font-family: var(--font-body);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out);
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
 
     .btn-copy-account:hover {
-      background: var(--gold-gradient);
-      color: #2D060C;
-      transform: translateY(-1px);
+      background-color: var(--charcoal);
+      border-color: var(--charcoal);
+      color: var(--ivory);
     }
 
     .btn-copy-account.is-copied {
-      background: var(--crimson-dark);
+      background-color: var(--crimson-dark);
       border-color: var(--crimson-dark);
-      color: var(--gold-soft);
+      color: var(--ivory);
     }
 
     /* ==========================================================================
@@ -1080,17 +1041,11 @@
     .wishes-status {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 1.65rem 1.25rem;
+      padding: 1.75rem 1.25rem;
       font-size: 0.88rem;
       font-weight: 300;
-      color: var(--ink-light-muted);
-      letter-spacing: 0.04em;
-    }
-
-    .btn-gold-pill:disabled {
-      opacity: 0.72;
-      cursor: wait;
-      transform: none;
+      color: var(--stone-light);
+      letter-spacing: 0.03em;
     }
 
     .wish-card {
@@ -1098,20 +1053,20 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.9rem;
+      gap: 0.95rem;
       animation: fadeNotice 0.4s var(--ease-out);
     }
 
     .wish-message {
       font-size: 0.9rem;
       font-weight: 300;
-      color: var(--ink-light-muted);
+      color: var(--stone-light);
       line-height: 1.65;
     }
 
     .wish-meta {
       padding-top: 0.85rem;
-      border-top: 1px solid rgba(197, 164, 103, 0.2);
+      border-top: 1px solid var(--border-on-dark);
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -1122,21 +1077,21 @@
       font-family: var(--font-display);
       font-size: 1.15rem;
       font-weight: 600;
-      color: var(--gold-soft);
+      color: var(--ivory);
       line-height: 1.2;
     }
 
     .wish-time {
       font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      color: rgba(253, 248, 246, 0.52);
+      letter-spacing: 0.06em;
+      color: var(--stone-faint);
       white-space: nowrap;
     }
 
-    /* Closing Footer (inside Section 8 crimson surface) */
+    /* Closing Footer */
     .closing-block {
       padding-top: 2.75rem;
-      border-top: 1px solid var(--gold-hairline);
+      border-top: 1px solid var(--border-on-dark);
       max-width: 560px;
       margin: 0 auto;
     }
@@ -1144,7 +1099,7 @@
     .closing-text {
       font-size: 0.9rem;
       font-weight: 300;
-      color: var(--ink-light-muted);
+      color: var(--stone-light);
       max-width: 460px;
       margin: 0 auto 1.5rem;
     }
@@ -1153,13 +1108,13 @@
       font-family: var(--font-display);
       font-size: clamp(2.2rem, 6.8vw, 2.9rem);
       font-weight: 500;
-      color: var(--cream-bg);
+      color: var(--ivory);
       line-height: 1.1;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     .closing-sign span {
-      color: var(--gold-soft);
+      color: var(--stone-light);
       font-style: italic;
       font-weight: 400;
     }
@@ -1169,29 +1124,27 @@
       font-weight: 500;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--gold-soft);
+      color: var(--stone-light);
     }
 
-    /* Subtle Copy Toast */
+    /* Subtle Toast */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(max(16px, env(safe-area-inset-bottom)) + 58px);
+      bottom: calc(max(16px, env(safe-area-inset-bottom)) + 62px);
       transform: translate(-50%, 10px);
       z-index: 90;
       padding: 0.65rem 1.25rem;
       border-radius: var(--radius-pill);
-      background: rgba(43, 11, 16, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--gold-hairline-strong);
-      color: var(--gold-soft);
+      background: var(--charcoal);
+      border: 1px solid var(--border-on-dark);
+      color: var(--ivory);
       font-size: 0.78rem;
       font-weight: 500;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s ease, transform 0.28s var(--ease-out);
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
       white-space: nowrap;
     }
 
@@ -1201,7 +1154,7 @@
     }
 
     /* ==========================================================================
-       FLOATING BOTTOM NAVIGATION PILL (hairline muted-gold border)
+       SWIPEABLE MAGNETIC FLOATING BOTTOM NAVBAR
        ========================================================================== */
     .floating-nav {
       position: fixed;
@@ -1211,44 +1164,64 @@
       z-index: 50;
       display: flex;
       align-items: center;
-      gap: 0.15rem;
-      padding: 0.34rem 0.4rem;
+      padding: 4px;
       border-radius: var(--radius-pill);
-      background: rgba(74, 7, 17, 0.84);
+      background: rgba(32, 28, 29, 0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--gold-hairline);
-      box-shadow: 0 12px 30px rgba(34, 3, 8, 0.34);
+      border: 1px solid var(--border-on-dark);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
       max-width: calc(100vw - 1.25rem);
-      overflow-x: auto;
-      scrollbar-width: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
     }
 
-    .floating-nav::-webkit-scrollbar {
-      display: none;
+    .floating-nav.is-dragging {
+      cursor: grabbing;
+    }
+
+    .nav-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: var(--radius-pill);
+      background-color: var(--ivory);
+      z-index: 1;
+      pointer-events: none;
+      will-change: transform, width;
+      transition: transform 0.38s var(--ease-magnetic), width 0.32s var(--ease-out);
+    }
+
+    .floating-nav.is-dragging .nav-indicator {
+      transition: width 0.14s ease;
     }
 
     .floating-nav a {
-      padding: 0.44rem 0.72rem;
+      position: relative;
+      z-index: 2;
+      padding: 0.48rem 0.76rem;
       border-radius: var(--radius-pill);
       font-size: 0.7rem;
       font-weight: 500;
-      letter-spacing: 0.05em;
-      color: rgba(253, 248, 246, 0.8);
+      letter-spacing: 0.04em;
+      color: var(--stone-light);
       white-space: nowrap;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: color 0.2s ease;
+      -webkit-user-drag: none;
     }
 
-    .floating-nav a:hover,
     .floating-nav a.is-active {
-      background: var(--gold-gradient);
-      color: #2D060C;
+      color: var(--charcoal);
+      font-weight: 600;
     }
 
-    @media (max-width: 390px) {
+    @media (max-width: 400px) {
       .floating-nav a {
-        padding: 0.4rem 0.54rem;
-        font-size: 0.66rem;
+        padding: 0.44rem 0.56rem;
+        font-size: 0.65rem;
       }
     }
 
@@ -1259,9 +1232,9 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(30, 3, 7, 0.9);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(20, 16, 17, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1280,11 +1253,10 @@
       position: relative;
       max-width: min(92vw, 500px);
       max-height: 86svh;
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
-      border: 1px solid var(--gold-hairline-strong);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-      background: var(--crimson-deep);
+      border: 1px solid var(--border-on-dark-strong);
+      background: var(--charcoal);
     }
 
     .lightbox-content img {
@@ -1300,9 +1272,9 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 1px solid var(--gold-hairline-strong);
-      background: rgba(74, 7, 17, 0.82);
-      color: var(--gold-soft);
+      border: 1px solid var(--border-on-dark-strong);
+      background: rgba(32, 28, 29, 0.82);
+      color: var(--ivory);
       font-size: 1.2rem;
       line-height: 1;
       cursor: pointer;
@@ -1316,8 +1288,8 @@
        ========================================================================== */
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+      transform: translateY(16px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
     }
 
     .reveal.is-visible {
@@ -1349,36 +1321,31 @@
     <div class="container">
       <div class="hero-crest reveal" aria-hidden="true">P &amp; P</div>
 
-      <div class="ornamental-header hero-header reveal">
-        <div class="ornament-line-wrap" aria-hidden="true">
-          <span class="ornament-line"></span>
-          <span class="ornament-star">✦</span>
-          <span class="ornament-line"></span>
-        </div>
+      <div class="section-header hero-header reveal">
+        <span class="header-rule" aria-hidden="true"></span>
         <span class="section-kicker">The Wedding Of</span>
       </div>
 
       <h1 class="hero-names reveal">Putri <span class="hero-amp">&amp;</span> Padil</h1>
       <p class="hero-fullname reveal">
         <span class="name-unit">Diajeng Putri Erdiyanti</span>
-        <span class="name-star" aria-hidden="true">✦</span>
+        <span class="name-sep" aria-hidden="true">&middot;</span>
         <span class="name-unit">Padillah Ilham Abdullah</span>
       </p>
 
-      <div class="glass-dark hero-summary reveal">
+      <div class="card-dark hero-summary reveal">
         <p class="hero-date-day">Save The Date</p>
         <p class="hero-date-main">Jumat, 15 Januari 2027</p>
         <p class="hero-date-sub">Pukul 07.00 WIB s.d. selesai &bull; Jalan Lapangan Kobra RT 002 RW 005</p>
       </div>
 
       <div class="hero-cta-wrap reveal">
-        <a href="#mempelai" id="btn-buka-undangan" class="btn-gold-pill">
+        <a href="#mempelai" id="btn-buka-undangan" class="btn-primary-pill">
           <span>Buka Undangan</span>
-          <span aria-hidden="true">↓</span>
+          <span aria-hidden="true">&darr;</span>
         </a>
         <a href="#mempelai" class="scroll-cue" aria-label="Gulir ke bawah">
           <span>Gulir ke bawah</span>
-          <span aria-hidden="true">✦</span>
         </a>
       </div>
     </div>
@@ -1390,12 +1357,8 @@
          ==================================================================== -->
     <section id="mempelai" class="section surface-cream" aria-labelledby="judul-mempelai">
       <div class="container">
-        <div class="ornamental-header reveal">
-          <div class="ornament-line-wrap" aria-hidden="true">
-            <span class="ornament-line"></span>
-            <span class="ornament-star">✦</span>
-            <span class="ornament-line"></span>
-          </div>
+        <div class="section-header reveal">
+          <span class="header-rule" aria-hidden="true"></span>
           <span class="section-kicker">Mempelai</span>
           <h2 id="judul-mempelai" class="section-title">Dua Hati dalam Satu Ikatan</h2>
         </div>
@@ -1406,7 +1369,7 @@
         </p>
 
         <div class="couple-stack">
-          <article class="glass-light person-card reveal">
+          <article class="card-light person-card reveal">
             <p class="person-role">Mempelai Wanita</p>
             <h3 class="person-name">Diajeng Putri Erdiyanti</h3>
             <span class="person-nickname">Putri</span>
@@ -1415,11 +1378,9 @@
             <p class="person-parents">Bapak Sugeng Erdianto &amp; Ibu Siti Fatimah</p>
           </article>
 
-          <div class="couple-ampersand reveal" aria-hidden="true">
-            <span>✦</span> &amp; <span>✦</span>
-          </div>
+          <div class="couple-ampersand reveal" aria-hidden="true">&amp;</div>
 
-          <article class="glass-light person-card reveal">
+          <article class="card-light person-card reveal">
             <p class="person-role">Mempelai Pria</p>
             <h3 class="person-name">Padillah Ilham Abdullah</h3>
             <span class="person-nickname">Padil</span>
@@ -1441,33 +1402,25 @@
          ==================================================================== -->
     <section id="galeri" class="section surface-crimson" aria-labelledby="judul-galeri">
       <div class="container">
-        <div class="ornamental-header reveal">
-          <div class="ornament-line-wrap" aria-hidden="true">
-            <span class="ornament-line"></span>
-            <span class="ornament-star">✦</span>
-            <span class="ornament-line"></span>
-          </div>
+        <div class="section-header reveal">
+          <span class="header-rule" aria-hidden="true"></span>
           <span class="section-kicker">Potret Mempelai</span>
           <h2 id="judul-galeri" class="section-title">Momen Bahagia</h2>
         </div>
 
         <div class="gallery-grid">
-          <figure class="glass-dark photo-card reveal" data-lightbox="assets/foto-mempelai-1.jpg" tabindex="0" role="button" aria-label="Perbesar foto Putri dan Padil 1">
+          <figure class="card-dark photo-card reveal" data-lightbox="assets/foto-mempelai-1.jpg" tabindex="0" role="button" aria-label="Perbesar foto Putri dan Padil 1">
             <div class="photo-frame">
               <img src="assets/foto-mempelai-1.jpg" alt="Potret Diajeng Putri Erdiyanti dan Padillah Ilham Abdullah" loading="lazy" />
             </div>
-            <figcaption class="photo-caption">
-              <span>✦</span> Putri &amp; Padil <span>✦</span>
-            </figcaption>
+            <figcaption class="photo-caption">Putri &amp; Padil</figcaption>
           </figure>
 
-          <figure class="glass-dark photo-card reveal" data-lightbox="assets/foto-mempelai-2.jpg" tabindex="0" role="button" aria-label="Perbesar foto Putri dan Padil 2">
+          <figure class="card-dark photo-card reveal" data-lightbox="assets/foto-mempelai-2.jpg" tabindex="0" role="button" aria-label="Perbesar foto Putri dan Padil 2">
             <div class="photo-frame">
               <img src="assets/foto-mempelai-2.jpg" alt="Potret bergandengan tangan Diajeng Putri Erdiyanti dan Padillah Ilham Abdullah" loading="lazy" />
             </div>
-            <figcaption class="photo-caption">
-              <span>✦</span> 15 &bull; 01 &bull; 2027 <span>✦</span>
-            </figcaption>
+            <figcaption class="photo-caption">15 &middot; 01 &middot; 2027</figcaption>
           </figure>
         </div>
 
@@ -1476,21 +1429,17 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 4: WAKTU & ACARA (GLASSMORPHIC HAIRLINE CARD)
+         SECTION 4: WAKTU & ACARA + COUNTDOWN
          ==================================================================== -->
     <section id="acara" class="section surface-crimson-alt" aria-labelledby="judul-acara">
       <div class="container">
-        <div class="ornamental-header reveal">
-          <div class="ornament-line-wrap" aria-hidden="true">
-            <span class="ornament-line"></span>
-            <span class="ornament-star">✦</span>
-            <span class="ornament-line"></span>
-          </div>
+        <div class="section-header reveal">
+          <span class="header-rule" aria-hidden="true"></span>
           <span class="section-kicker">Rangkaian Acara</span>
           <h2 id="judul-acara" class="section-title">Waktu &amp; Tempat</h2>
         </div>
 
-        <article class="glass-dark event-card reveal">
+        <article class="card-dark event-card reveal">
           <p class="event-badge">Hari Bahagia</p>
           <h3 class="event-date-highlight">Jumat, 15 Januari 2027</h3>
 
@@ -1510,19 +1459,19 @@
 
         <!-- Hitung Mundur -->
         <div class="countdown-grid reveal" aria-label="Hitung mundur menuju hari pernikahan">
-          <div class="glass-dark countdown-box">
+          <div class="card-dark countdown-box">
             <span class="countdown-num" id="cd-days">00</span>
             <span class="countdown-label">Hari</span>
           </div>
-          <div class="glass-dark countdown-box">
+          <div class="card-dark countdown-box">
             <span class="countdown-num" id="cd-hours">00</span>
             <span class="countdown-label">Jam</span>
           </div>
-          <div class="glass-dark countdown-box">
+          <div class="card-dark countdown-box">
             <span class="countdown-num" id="cd-minutes">00</span>
             <span class="countdown-label">Menit</span>
           </div>
-          <div class="glass-dark countdown-box">
+          <div class="card-dark countdown-box">
             <span class="countdown-num" id="cd-seconds">00</span>
             <span class="countdown-label">Detik</span>
           </div>
@@ -1531,7 +1480,7 @@
         <div class="reveal">
           <a
             id="btn-kalender"
-            class="btn-outline-gold"
+            class="btn-outline-pill"
             href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Putri+%26+Padil&dates=20270115T000000Z/20270115T060000Z&details=Undangan+Pernikahan+Diajeng+Putri+Erdiyanti+%26+Padillah+Ilham+Abdullah&location=Jalan+Lapangan+Kobra+RT+002+RW+005"
             target="_blank"
             rel="noopener noreferrer"
@@ -1549,16 +1498,12 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 5: LOKASI / GOOGLE MAPS & PENUTUP
+         SECTION 5: LOKASI / GOOGLE MAPS
          ==================================================================== -->
     <section id="lokasi" class="section surface-cream" aria-labelledby="judul-lokasi">
       <div class="container">
-        <div class="ornamental-header reveal">
-          <div class="ornament-line-wrap" aria-hidden="true">
-            <span class="ornament-line"></span>
-            <span class="ornament-star">✦</span>
-            <span class="ornament-line"></span>
-          </div>
+        <div class="section-header reveal">
+          <span class="header-rule" aria-hidden="true"></span>
           <span class="section-kicker">Peta Lokasi</span>
           <h2 id="judul-lokasi" class="section-title">Petunjuk Arah</h2>
         </div>
@@ -1584,7 +1529,7 @@
         <div class="map-cta-wrap reveal">
           <a
             id="btn-google-maps"
-            class="btn-gold-pill"
+            class="btn-primary-pill"
             href="https://maps.app.goo.gl/4M84mRiPqPRaXUTH8"
             target="_blank"
             rel="noopener noreferrer"
@@ -1604,17 +1549,13 @@
          ==================================================================== -->
     <section id="rsvp" class="section surface-crimson" aria-labelledby="judul-rsvp">
       <div class="container">
-        <div class="ornamental-header reveal">
-          <div class="ornament-line-wrap" aria-hidden="true">
-            <span class="ornament-line"></span>
-            <span class="ornament-star">✦</span>
-            <span class="ornament-line"></span>
-          </div>
+        <div class="section-header reveal">
+          <span class="header-rule" aria-hidden="true"></span>
           <span class="section-kicker">Konfirmasi Kehadiran</span>
           <h2 id="judul-rsvp" class="section-title">RSVP</h2>
         </div>
 
-        <form id="rsvp-form" class="glass-dark form-card reveal" novalidate>
+        <form id="rsvp-form" class="card-dark form-card reveal" novalidate>
           <div class="form-group">
             <label for="rsvp-name" class="form-label">Nama Tamu</label>
             <input
@@ -1630,14 +1571,20 @@
 
           <div class="form-group">
             <span class="form-label">Status Kehadiran</span>
-            <div class="rsvp-radio-group" role="radiogroup" aria-label="Status Kehadiran">
-              <label class="rsvp-radio-option">
+            <div class="rsvp-toggle-group" role="radiogroup" aria-label="Status Kehadiran">
+              <label class="rsvp-toggle-option is-attend">
                 <input type="radio" name="attendance" value="Hadir" checked />
-                <span class="rsvp-radio-pill">✦ Hadir</span>
+                <span class="rsvp-toggle-card">
+                  <span class="rsvp-toggle-title">Hadir</span>
+                  <span class="rsvp-toggle-sub">Insya Allah datang</span>
+                </span>
               </label>
-              <label class="rsvp-radio-option">
+              <label class="rsvp-toggle-option is-decline">
                 <input type="radio" name="attendance" value="Tidak Hadir" />
-                <span class="rsvp-radio-pill">Tidak Hadir</span>
+                <span class="rsvp-toggle-card">
+                  <span class="rsvp-toggle-title">Tidak Hadir</span>
+                  <span class="rsvp-toggle-sub">Kirim doa dari jauh</span>
+                </span>
               </label>
             </div>
           </div>
@@ -1654,7 +1601,7 @@
           </div>
 
           <div class="form-submit-wrap">
-            <button type="submit" id="btn-submit-rsvp" class="btn-gold-pill">
+            <button type="submit" id="btn-submit-rsvp" class="btn-primary-pill">
               <span>Kirim Konfirmasi</span>
             </button>
           </div>
@@ -1665,16 +1612,12 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 7: AMPLOP DIGITAL / TANDA KASIH
+         SECTION 7: AMPLOP DIGITAL / TANDA KASIH (LOGO BRI & DANA)
          ==================================================================== -->
     <section id="hadiah" class="section surface-cream" aria-labelledby="judul-hadiah">
       <div class="container">
-        <div class="ornamental-header reveal">
-          <div class="ornament-line-wrap" aria-hidden="true">
-            <span class="ornament-line"></span>
-            <span class="ornament-star">✦</span>
-            <span class="ornament-line"></span>
-          </div>
+        <div class="section-header reveal">
+          <span class="header-rule" aria-hidden="true"></span>
           <span class="section-kicker">Tanda Kasih</span>
           <h2 id="judul-hadiah" class="section-title">Amplop Digital</h2>
         </div>
@@ -1683,10 +1626,18 @@
           Doa restu Anda merupakan karunia terindah bagi kami. Namun apabila berkenan memberikan tanda kasih, dapat disalurkan melalui rekening berikut:
         </p>
 
-        <!-- Data Rekening & E-Wallet -->
         <div class="gift-grid">
-          <article class="glass-light bank-card reveal">
-            <span class="bank-badge">Bank BRI</span>
+          <!-- Kartu Bank BRI -->
+          <article class="card-light bank-card reveal">
+            <div class="bank-card-top">
+              <svg class="bank-logo" viewBox="0 0 116 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Bank BRI">
+                <rect x="0" y="2" width="28" height="28" rx="6" fill="#00529C"/>
+                <path d="M7.5 9.5H15.2C17.4 9.5 18.8 10.7 18.8 12.6C18.8 14 18 15 16.7 15.4C18.3 15.8 19.3 17 19.3 18.7C19.3 20.9 17.7 22.5 15.1 22.5H7.5V9.5ZM10.4 14.4H14.5C15.5 14.4 16.1 13.8 16.1 13C16.1 12.1 15.5 11.6 14.5 11.6H10.4V14.4ZM10.4 20.4H14.8C15.9 20.4 16.5 19.8 16.5 18.7C16.5 17.6 15.8 17 14.7 17H10.4V20.4Z" fill="#FFFFFF"/>
+                <rect x="20.6" y="9.5" width="2.5" height="13" rx="0.8" fill="#F37021"/>
+                <text x="36" y="23" fill="#00529C" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="0.06em">BRI</text>
+              </svg>
+              <span class="bank-type">Transfer Bank</span>
+            </div>
             <p class="bank-number">7255 0102 2114 530</p>
             <p class="bank-holder">a.n. Diajeng Putri Erdiyanti</p>
             <button
@@ -1703,8 +1654,16 @@
             </button>
           </article>
 
-          <article class="glass-light bank-card reveal">
-            <span class="bank-badge">E-Wallet / DANA</span>
+          <!-- Kartu E-Wallet DANA -->
+          <article class="card-light bank-card reveal">
+            <div class="bank-card-top">
+              <svg class="bank-logo" viewBox="0 0 124 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo DANA">
+                <circle cx="15" cy="16" r="14" fill="#118EEA"/>
+                <path d="M7.5 14.3C9.6 12.8 11.8 12.8 14.2 14C16.5 15.1 18.6 15.2 21.8 13.7C22.2 13.5 22.6 13.8 22.6 14.3V18.3C22.6 18.6 22.4 18.9 22.1 19C19.2 20.5 16.9 20.5 14.3 19.3C11.9 18.1 9.8 18.2 7.5 19.6C7.1 19.8 6.7 19.5 6.7 19.1V15.1C6.7 14.8 7 14.5 7.5 14.3Z" fill="#FFFFFF"/>
+                <text x="36" y="22.5" fill="#118EEA" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="0.05em">DANA</text>
+              </svg>
+              <span class="bank-type">E-Wallet</span>
+            </div>
             <p class="bank-number">088211705216</p>
             <p class="bank-holder">a.n. Diajeng Putri Erdiyanti</p>
             <button
@@ -1729,18 +1688,14 @@
          ==================================================================== -->
     <section id="ucapan" class="section surface-crimson-alt" aria-labelledby="judul-ucapan">
       <div class="container wishes-container">
-        <div class="ornamental-header reveal">
-          <div class="ornament-line-wrap" aria-hidden="true">
-            <span class="ornament-line"></span>
-            <span class="ornament-star">✦</span>
-            <span class="ornament-line"></span>
-          </div>
+        <div class="section-header reveal">
+          <span class="header-rule" aria-hidden="true"></span>
           <span class="section-kicker">Doa Restu</span>
           <h2 id="judul-ucapan" class="section-title">Kartu Ucapan</h2>
         </div>
 
         <div class="wishes-form-wrap reveal">
-          <form id="wish-form" class="glass-dark form-card" novalidate>
+          <form id="wish-form" class="card-dark form-card" novalidate>
             <div class="form-group">
               <label for="wish-name" class="form-label">Nama Tamu</label>
               <input
@@ -1765,7 +1720,7 @@
             </div>
 
             <div class="form-submit-wrap">
-              <button type="submit" id="btn-submit-wish" class="btn-gold-pill">
+              <button type="submit" id="btn-submit-wish" class="btn-primary-pill">
                 <span>Kirim Ucapan</span>
               </button>
             </div>
@@ -1774,7 +1729,7 @@
           </form>
         </div>
 
-        <!-- Daftar Kartu Ucapan (1 kolom di HP, 2 kolom di desktop) -->
+        <!-- Daftar Kartu Ucapan (100% data asli dari Google Sheets) -->
         <div id="wishes-grid" class="wishes-grid reveal" aria-live="polite"></div>
 
         <footer class="closing-block reveal">
@@ -1782,14 +1737,15 @@
             Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai.
           </p>
           <p class="closing-sign">Putri <span>&amp;</span> Padil</p>
-          <p class="closing-date">✦ 15 Januari 2027 ✦</p>
+          <p class="closing-date">15 Januari 2027</p>
         </footer>
       </div>
     </section>
   </main>
 
-  <!-- Floating Bottom Navigation -->
-  <nav class="floating-nav" aria-label="Navigasi Undangan">
+  <!-- Swipeable Magnetic Floating Bottom Navbar -->
+  <nav id="floating-nav" class="floating-nav" aria-label="Navigasi Undangan">
+    <span id="nav-indicator" class="nav-indicator" aria-hidden="true"></span>
     <a href="#beranda" class="is-active">Beranda</a>
     <a href="#mempelai">Mempelai</a>
     <a href="#acara">Acara</a>
@@ -1864,29 +1820,170 @@
       items.forEach(function (el) { observer.observe(el); });
     })();
 
-    // 3. Active Section Highlight in Floating Nav
-    (function initNavHighlight() {
+    // 3. Swipeable Magnetic Floating Bottom Navbar
+    (function initMagneticNav() {
+      const nav = document.getElementById('floating-nav');
+      const indicator = document.getElementById('nav-indicator');
+      const links = Array.from(nav.querySelectorAll('a'));
       const sections = document.querySelectorAll('header[id], section[id]');
-      const navLinks = document.querySelectorAll('.floating-nav a');
-      if (!('IntersectionObserver' in window)) return;
 
-      const observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              const id = entry.target.getAttribute('id');
-              const matching = document.querySelector('.floating-nav a[href="#' + id + '"]');
-              if (!matching) return;
-              navLinks.forEach(function (link) {
-                link.classList.toggle('is-active', link === matching);
-              });
-            }
-          });
-        },
-        { threshold: 0.38 }
-      );
+      let activeIndex = 0;
+      let isDragging = false;
+      let hasDragged = false;
+      let startX = 0;
+      let currentIndicatorLeft = 0;
+      let currentIndicatorWidth = 0;
+      let suppressObserverUntil = 0;
 
-      sections.forEach(function (sec) { observer.observe(sec); });
+      function getLinkMetrics(index) {
+        const el = links[index];
+        return {
+          left: el.offsetLeft,
+          width: el.offsetWidth,
+          center: el.offsetLeft + el.offsetWidth / 2
+        };
+      }
+
+      function setActiveVisual(index) {
+        links.forEach(function (link, i) {
+          link.classList.toggle('is-active', i === index);
+        });
+      }
+
+      function snapToIndex(index, shouldScroll) {
+        const clamped = Math.max(0, Math.min(links.length - 1, index));
+        activeIndex = clamped;
+        const m = getLinkMetrics(clamped);
+        currentIndicatorLeft = m.left;
+        currentIndicatorWidth = m.width;
+
+        indicator.style.width = m.width + 'px';
+        indicator.style.transform = 'translateX(' + m.left + 'px)';
+        setActiveVisual(clamped);
+
+        if (shouldScroll) {
+          const targetId = links[clamped].getAttribute('href').slice(1);
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            suppressObserverUntil = Date.now() + 850;
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      }
+
+      function findNearestIndexByCenter(centerX) {
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < links.length; i++) {
+          const dist = Math.abs(getLinkMetrics(i).center - centerX);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        }
+        return bestIdx;
+      }
+
+      function moveIndicatorToPointer(clientX) {
+        const navRect = nav.getBoundingClientRect();
+        const pointerX = clientX - navRect.left;
+        const nearestIdx = findNearestIndexByCenter(pointerX);
+        const targetWidth = getLinkMetrics(nearestIdx).width;
+        const firstLeft = getLinkMetrics(0).left;
+        const lastMetrics = getLinkMetrics(links.length - 1);
+        const maxLeft = lastMetrics.left + lastMetrics.width - targetWidth;
+
+        const desiredLeft = Math.max(firstLeft, Math.min(maxLeft, pointerX - targetWidth / 2));
+        currentIndicatorLeft = desiredLeft;
+        currentIndicatorWidth = targetWidth;
+
+        indicator.style.width = targetWidth + 'px';
+        indicator.style.transform = 'translateX(' + desiredLeft + 'px)';
+        setActiveVisual(nearestIdx);
+      }
+
+      nav.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        isDragging = true;
+        hasDragged = false;
+        startX = e.clientX;
+        nav.classList.add('is-dragging');
+        if (nav.setPointerCapture) {
+          try { nav.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+      });
+
+      nav.addEventListener('pointermove', function (e) {
+        if (!isDragging) return;
+        if (Math.abs(e.clientX - startX) > 6) {
+          hasDragged = true;
+        }
+        if (hasDragged) {
+          moveIndicatorToPointer(e.clientX);
+        }
+      });
+
+      function finishDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        nav.classList.remove('is-dragging');
+
+        if (hasDragged) {
+          const centerX = currentIndicatorLeft + currentIndicatorWidth / 2;
+          const snappedIdx = findNearestIndexByCenter(centerX);
+          snapToIndex(snappedIdx, true);
+        } else {
+          const navRect = nav.getBoundingClientRect();
+          const tapX = e.clientX - navRect.left;
+          const tappedIdx = findNearestIndexByCenter(tapX);
+          snapToIndex(tappedIdx, true);
+        }
+      }
+
+      nav.addEventListener('pointerup', finishDrag);
+      nav.addEventListener('pointercancel', function () {
+        if (!isDragging) return;
+        isDragging = false;
+        nav.classList.remove('is-dragging');
+        snapToIndex(activeIndex, false);
+      });
+
+      // Cegah loncatan default agar klik & swipe sama-sama menggunakan animasi magnetik
+      links.forEach(function (link, idx) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (!hasDragged) {
+            snapToIndex(idx, true);
+          }
+        });
+      });
+
+      // Sinkronkan indikator saat pengguna menggulir halaman
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            if (isDragging || Date.now() < suppressObserverUntil) return;
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                const idx = links.findIndex(function (l) {
+                  return l.getAttribute('href') === '#' + id;
+                });
+                if (idx !== -1 && idx !== activeIndex) {
+                  snapToIndex(idx, false);
+                }
+              }
+            });
+          },
+          { threshold: 0.38 }
+        );
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      // Inisialisasi posisi indikator saat halaman siap & saat resize
+      requestAnimationFrame(function () { snapToIndex(0, false); });
+      window.addEventListener('resize', function () { snapToIndex(activeIndex, false); });
     })();
 
     // 4. Photo Lightbox
@@ -1960,7 +2057,7 @@
       return response;
     }
 
-    // 6. Kartu Ucapan & Doa Restu (Ambil langsung dari Google Sheets)
+    // 6. Kartu Ucapan & Doa Restu (100% Data Asli dari Google Sheets)
     const refreshWishes = (function initWishes() {
       const form = document.getElementById('wish-form');
       const nameInput = document.getElementById('wish-name');
@@ -1984,7 +2081,7 @@
 
       function createWishElement(item) {
         const article = document.createElement('article');
-        article.className = 'glass-dark wish-card';
+        article.className = 'card-dark wish-card';
 
         const msg = document.createElement('p');
         msg.className = 'wish-message';
@@ -2011,7 +2108,7 @@
       function renderStatus(text) {
         grid.innerHTML = '';
         const p = document.createElement('p');
-        p.className = 'glass-dark wishes-status';
+        p.className = 'card-dark wishes-status';
         p.textContent = text;
         grid.appendChild(p);
       }
@@ -2049,7 +2146,7 @@
           }
 
           if (normalized.length === 0) {
-            renderStatus('Belum ada ucapan. Jadilah yang pertama mengirimkan doa restu untuk Putri & Padil.');
+            renderStatus('Belum ada ucapan. Jadilah yang pertama mengirimkan doa restu.');
             return;
           }
 
@@ -2062,7 +2159,6 @@
         }
       }
 
-      // Muat ucapan saat halaman dibuka
       loadWishes();
 
       form.addEventListener('submit', async function (e) {
