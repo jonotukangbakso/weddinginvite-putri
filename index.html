@@ -21,36 +21,36 @@
 
   <style>
     /* ==========================================================================
-       DESIGN TOKENS — FLAT EDITORIAL MINIMALIST (CRIMSON & IVORY)
+       DESIGN TOKENS — GLASSMORPHISM FLAT MINIMALIST (CRIMSON & IVORY)
        ========================================================================== */
     :root {
       --crimson-dark: #6E0D1B;
-      --crimson-deep: #520914;
+      --crimson-deep: #4F0913;
       --crimson-accent: #8F1524;
 
       --ivory: #FAF7F5;
       --ivory-pure: #FFFFFF;
-      --ivory-subtle: #F2ECE9;
+      --ivory-subtle: #F1ECE9;
 
-      --charcoal: #201C1D;
-      --stone: #6D6467;
-      --stone-light: rgba(250, 247, 245, 0.72);
-      --stone-faint: rgba(250, 247, 245, 0.48);
+      --charcoal: #1E1A1B;
+      --stone: #6B6265;
+      --stone-light: rgba(250, 247, 245, 0.76);
+      --stone-faint: rgba(250, 247, 245, 0.5);
 
-      /* Flat neutral subtle borders (no gold) */
-      --border-on-dark: rgba(250, 247, 245, 0.16);
-      --border-on-dark-strong: rgba(250, 247, 245, 0.36);
-      --border-on-light: rgba(32, 28, 29, 0.12);
-      --border-on-light-strong: rgba(32, 28, 29, 0.24);
+      /* Frosted Glass & Neutral Hairline Tokens (no gold) */
+      --glass-border-dark: rgba(255, 255, 255, 0.25);
+      --glass-border-dark-soft: rgba(255, 255, 255, 0.18);
+      --glass-border-light: rgba(30, 26, 27, 0.13);
+      --glass-border-light-strong: rgba(30, 26, 27, 0.24);
 
       --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
       --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-      --radius-md: 14px;
-      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
       --radius-pill: 9999px;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-magnetic: cubic-bezier(0.22, 1.22, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     /* ==========================================================================
@@ -89,7 +89,7 @@
     }
 
     /* ==========================================================================
-       SECTIONS & SURFACES (min-height: 100svh, generous editorial spacing)
+       SECTIONS & SURFACES (min-height: 100svh, spacious editorial rhythm)
        ========================================================================== */
     .section {
       position: relative;
@@ -99,7 +99,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: clamp(5rem, 11vh, 7.5rem) 1.5rem calc(clamp(5.75rem, 11vh, 7.75rem) + 1.5rem);
+      padding: clamp(5rem, 11vh, 7.5rem) 1.5rem calc(clamp(6.75rem, 12vh, 8.5rem) + 1.5rem);
       overflow: hidden;
     }
 
@@ -108,25 +108,27 @@
       background-image:
         repeating-linear-gradient(
           -45deg,
-          rgba(32, 28, 29, 0.026) 0px,
-          rgba(32, 28, 29, 0.026) 1px,
+          rgba(30, 26, 27, 0.025) 0px,
+          rgba(30, 26, 27, 0.025) 1px,
           transparent 1px,
           transparent 28px
-        );
+        ),
+        radial-gradient(circle at 15% 20%, rgba(110, 13, 27, 0.045), transparent 52%),
+        radial-gradient(circle at 85% 80%, rgba(30, 26, 27, 0.035), transparent 50%);
       color: var(--charcoal);
     }
 
     .surface-crimson {
       background-color: var(--crimson-dark);
       background-image:
-        radial-gradient(ellipse at 50% 15%, rgba(143, 21, 36, 0.42) 0%, rgba(110, 13, 27, 0.96) 58%, var(--crimson-deep) 100%);
+        radial-gradient(ellipse at 50% 15%, rgba(154, 24, 40, 0.5) 0%, rgba(110, 13, 27, 0.96) 56%, var(--crimson-deep) 100%);
       color: var(--ivory);
     }
 
     .surface-crimson-alt {
       background-color: var(--crimson-deep);
       background-image:
-        radial-gradient(ellipse at 50% 45%, rgba(110, 13, 27, 0.72) 0%, var(--crimson-deep) 78%);
+        radial-gradient(ellipse at 50% 42%, rgba(124, 18, 32, 0.65) 0%, var(--crimson-deep) 78%);
       color: var(--ivory);
     }
 
@@ -137,6 +139,27 @@
       max-width: 620px;
       margin: 0 auto;
       text-align: center;
+    }
+
+    /* ==========================================================================
+       FROSTED GLASS CARDS (blur 14px saturate 130%, neutral 1px border)
+       ========================================================================== */
+    .glass-dark {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px) saturate(130%);
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
+      border: 1px solid var(--glass-border-dark);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 18px 44px rgba(24, 2, 6, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .glass-light {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(14px) saturate(130%);
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 14px 36px rgba(30, 26, 27, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     /* ==========================================================================
@@ -153,11 +176,11 @@
     .header-rule {
       width: 44px;
       height: 1px;
-      background-color: var(--border-on-dark-strong);
+      background-color: var(--glass-border-dark);
     }
 
     .surface-cream .header-rule {
-      background-color: var(--border-on-light-strong);
+      background-color: var(--glass-border-light-strong);
     }
 
     .section-kicker {
@@ -190,18 +213,56 @@
     }
 
     /* ==========================================================================
-       FLAT EDITORIAL CARDS (SUBTLE 1px HAIRLINE, NO GOLD)
+       FLOATING LIQUID GLASS MUSIC BUTTON (TOP RIGHT)
        ========================================================================== */
-    .card-dark {
-      background: rgba(250, 247, 245, 0.055);
-      border: 1px solid var(--border-on-dark);
-      border-radius: var(--radius-lg);
+    .music-toggle {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      right: 18px;
+      z-index: 999;
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      color: var(--ivory);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-out), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
 
-    .card-light {
-      background: var(--ivory-pure);
-      border: 1px solid var(--border-on-light);
-      border-radius: var(--radius-lg);
+    .music-toggle:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .music-toggle:active {
+      transform: scale(0.93);
+    }
+
+    .music-toggle.is-on-light {
+      background: rgba(30, 26, 27, 0.52);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: var(--ivory);
+    }
+
+    .music-toggle .music-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .music-toggle.is-playing .music-icon {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     /* ==========================================================================
@@ -209,19 +270,21 @@
        ========================================================================== */
     .hero-section {
       padding-top: clamp(5.5rem, 12vh, 8.5rem);
-      padding-bottom: clamp(6rem, 12vh, 8.5rem);
+      padding-bottom: clamp(6.75rem, 12vh, 8.75rem);
     }
 
     .hero-crest {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 60px;
-      height: 60px;
+      width: 62px;
+      height: 62px;
       margin: 0 auto 2rem;
       border-radius: 50%;
-      border: 1px solid var(--border-on-dark-strong);
-      background: transparent;
+      border: 1px solid var(--glass-border-dark);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       font-family: var(--font-display);
       font-size: 1.2rem;
       font-weight: 500;
@@ -261,7 +324,7 @@
       font-weight: 300;
       letter-spacing: 0.1em;
       color: var(--stone-light);
-      margin-bottom: 2.6rem;
+      margin-bottom: 2.5rem;
     }
 
     .hero-fullname .name-unit {
@@ -301,48 +364,54 @@
       color: var(--stone-light);
     }
 
-    /* Flat Primary Pill Buttons */
+    /* Primary CTA Buttons */
     .btn-primary-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.6rem;
-      padding: 0.92rem 2.1rem;
+      padding: 0.96rem 2.15rem;
       border-radius: var(--radius-pill);
-      background-color: var(--ivory);
+      background: rgba(250, 247, 245, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: var(--charcoal);
       font-family: var(--font-body);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      border: 1px solid transparent;
-      transition: transform 0.28s var(--ease-out), background-color 0.25s ease, opacity 0.25s ease;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 10px 26px rgba(24, 2, 6, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.2s var(--ease-out), background-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
       cursor: pointer;
     }
 
     .btn-primary-pill:hover {
       transform: translateY(-1px);
-      background-color: var(--ivory-pure);
+      background: var(--ivory-pure);
+      box-shadow: 0 14px 30px rgba(24, 2, 6, 0.28), inset 0 1px 0 rgba(255, 255, 255, 1);
     }
 
     .btn-primary-pill:active {
-      transform: translateY(0);
+      transform: scale(0.975);
     }
 
     .btn-primary-pill:disabled {
-      opacity: 0.65;
+      opacity: 0.68;
       cursor: wait;
       transform: none;
     }
 
     .surface-cream .btn-primary-pill {
-      background-color: var(--crimson-dark);
+      background: var(--crimson-dark);
       color: var(--ivory);
+      border-color: rgba(110, 13, 27, 0.3);
+      box-shadow: 0 10px 24px rgba(110, 13, 27, 0.18);
     }
 
     .surface-cream .btn-primary-pill:hover {
-      background-color: var(--crimson-accent);
+      background: var(--crimson-accent);
     }
 
     .hero-cta-wrap {
@@ -350,7 +419,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.4rem;
+      gap: 1.35rem;
     }
 
     .scroll-cue {
@@ -406,7 +475,7 @@
 
     .person-card:hover {
       transform: translateY(-2px);
-      border-color: var(--border-on-light-strong);
+      border-color: var(--glass-border-light-strong);
     }
 
     .person-role {
@@ -440,7 +509,7 @@
     .person-divider {
       width: 44px;
       height: 1px;
-      background-color: var(--border-on-light-strong);
+      background-color: var(--glass-border-light-strong);
       margin: 0 auto 1.1rem;
     }
 
@@ -469,8 +538,8 @@
     .verse-quote {
       margin-top: 2.75rem;
       padding: 1.65rem 1.5rem;
-      border-top: 1px solid var(--border-on-light);
-      border-bottom: 1px solid var(--border-on-light);
+      border-top: 1px solid var(--glass-border-light);
+      border-bottom: 1px solid var(--glass-border-light);
       font-family: var(--font-display);
       font-size: 1.12rem;
       font-style: italic;
@@ -523,7 +592,7 @@
 
     .photo-card:hover {
       transform: translateY(-3px);
-      border-color: var(--border-on-dark-strong);
+      border-color: rgba(255, 255, 255, 0.42);
     }
 
     .photo-frame {
@@ -531,7 +600,7 @@
       width: 100%;
       aspect-ratio: 2 / 3;
       overflow: hidden;
-      border-radius: 13px;
+      border-radius: 14px;
       background-color: var(--crimson-deep);
     }
 
@@ -596,8 +665,8 @@
       gap: 0.55rem;
       padding: 0.48rem 1.2rem;
       border-radius: var(--radius-pill);
-      background: transparent;
-      border: 1px solid var(--border-on-dark-strong);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border-dark);
       color: var(--ivory);
       font-size: 0.86rem;
       font-weight: 400;
@@ -608,7 +677,7 @@
     .event-divider {
       width: 48px;
       height: 1px;
-      background-color: var(--border-on-dark);
+      background-color: var(--glass-border-dark-soft);
       margin: 0 auto 1.65rem;
     }
 
@@ -666,18 +735,20 @@
       gap: 0.55rem;
       padding: 0.82rem 1.65rem;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border-on-dark-strong);
-      background: transparent;
+      border: 1px solid var(--glass-border-dark);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: var(--ivory);
       font-size: 0.76rem;
       font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      transition: background-color 0.25s ease, transform 0.25s var(--ease-out);
+      transition: background-color 0.25s ease, transform 0.22s var(--ease-out);
     }
 
     .btn-outline-pill:hover {
-      background-color: rgba(250, 247, 245, 0.1);
+      background-color: rgba(255, 255, 255, 0.14);
       transform: translateY(-1px);
     }
 
@@ -705,10 +776,8 @@
     .map-container {
       position: relative;
       width: 100%;
-      border-radius: 16px;
-      border: 1px solid var(--border-on-light-strong);
+      border-radius: 18px;
       padding: 8px;
-      background: var(--ivory-pure);
       margin-bottom: 1.85rem;
       overflow: hidden;
     }
@@ -717,7 +786,7 @@
       position: relative;
       width: 100%;
       height: clamp(270px, 40vh, 355px);
-      border-radius: 10px;
+      border-radius: 11px;
       overflow: hidden;
       background-color: var(--ivory-subtle);
     }
@@ -727,7 +796,7 @@
       height: 100%;
       border: 0;
       display: block;
-      filter: grayscale(0.28) contrast(1.02) brightness(0.98);
+      filter: grayscale(0.24) contrast(1.02) brightness(0.98);
       transition: filter 0.35s ease;
     }
 
@@ -741,176 +810,7 @@
     }
 
     /* ==========================================================================
-       SHARED EDITORIAL FORM STYLES & RSVP TOGGLE (GLASSMORPHISM vs STROKE)
-       ========================================================================== */
-    .form-card {
-      padding: clamp(1.75rem, 5vw, 2.5rem) clamp(1.35rem, 4.5vw, 2.25rem);
-      text-align: left;
-    }
-
-    .form-group {
-      margin-bottom: 1.3rem;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--stone-light);
-      margin-bottom: 0.55rem;
-    }
-
-    .form-input,
-    .form-select,
-    .form-textarea {
-      width: 100%;
-      padding: 0.88rem 1rem;
-      border-radius: 12px;
-      border: 1px solid var(--border-on-dark);
-      background: rgba(250, 247, 245, 0.05);
-      color: var(--ivory);
-      font-family: var(--font-body);
-      font-size: 0.92rem;
-      outline: none;
-      transition: border-color 0.25s ease, background-color 0.25s ease;
-    }
-
-    .form-input::placeholder,
-    .form-textarea::placeholder {
-      color: rgba(250, 247, 245, 0.42);
-    }
-
-    .form-input:focus,
-    .form-select:focus,
-    .form-textarea:focus {
-      border-color: var(--ivory);
-      background: rgba(250, 247, 245, 0.09);
-    }
-
-    .form-select option {
-      background-color: var(--crimson-deep);
-      color: var(--ivory);
-    }
-
-    .form-textarea {
-      resize: vertical;
-      min-height: 104px;
-      line-height: 1.6;
-    }
-
-    /* RSVP Toggle:
-       - Hadir (aktif): Soft Glassmorphism (backdrop-filter: blur + translucent fill)
-       - Tidak Hadir (atau tidak aktif): Clean Stroke / Outline Only */
-    .rsvp-toggle-group {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
-    }
-
-    .rsvp-toggle-option {
-      position: relative;
-      cursor: pointer;
-    }
-
-    .rsvp-toggle-option input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .rsvp-toggle-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.2rem;
-      padding: 1rem 0.85rem;
-      border-radius: 14px;
-      border: 1px solid var(--border-on-dark-strong);
-      background: transparent;
-      color: var(--stone-light);
-      text-align: center;
-      transition: background-color 0.28s var(--ease-out),
-                  border-color 0.28s var(--ease-out),
-                  color 0.28s var(--ease-out),
-                  backdrop-filter 0.28s ease,
-                  box-shadow 0.28s ease,
-                  transform 0.22s var(--ease-out);
-    }
-
-    .rsvp-toggle-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-    }
-
-    .rsvp-toggle-sub {
-      font-size: 0.72rem;
-      font-weight: 300;
-      opacity: 0.78;
-    }
-
-    /* Opsi Hadir saat dipilih: efek Glassmorphism lembut */
-    .rsvp-toggle-option.is-attend input:checked + .rsvp-toggle-card {
-      background: rgba(250, 247, 245, 0.16);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-color: rgba(250, 247, 245, 0.58);
-      color: var(--ivory);
-      box-shadow: 0 10px 26px rgba(24, 2, 6, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    }
-
-    /* Opsi Tidak Hadir: tetap murni gaya Stroke / Outline saja tanpa fill tebal */
-    .rsvp-toggle-option.is-decline input:checked + .rsvp-toggle-card {
-      background: transparent;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: 1.5px solid var(--ivory);
-      color: var(--ivory);
-      box-shadow: none;
-    }
-
-    .rsvp-toggle-option input:focus-visible + .rsvp-toggle-card {
-      outline: 2px solid var(--ivory);
-      outline-offset: 2px;
-    }
-
-    .form-submit-wrap {
-      margin-top: 1.5rem;
-      text-align: center;
-    }
-
-    .form-submit-wrap .btn-primary-pill {
-      width: 100%;
-    }
-
-    .form-notice {
-      margin-top: 1.25rem;
-      padding: 0.95rem 1.15rem;
-      border-radius: 12px;
-      border: 1px solid var(--border-on-dark-strong);
-      background: rgba(250, 247, 245, 0.08);
-      color: var(--ivory);
-      font-size: 0.86rem;
-      line-height: 1.55;
-      text-align: center;
-      display: none;
-    }
-
-    .form-notice.is-shown {
-      display: block;
-      animation: fadeNotice 0.35s var(--ease-out);
-    }
-
-    @keyframes fadeNotice {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ==========================================================================
-       SECTION 7 — AMPLOP DIGITAL / TANDA KASIH (LOGO BRI & DANA)
+       SECTION 6 — AMPLOP DIGITAL / TANDA KASIH (BRI & DANA + SLOT LOGO IMG)
        ========================================================================== */
     .gift-intro {
       font-size: 0.92rem;
@@ -935,7 +835,7 @@
 
     .bank-card:hover {
       transform: translateY(-2px);
-      border-color: var(--border-on-light-strong);
+      border-color: var(--glass-border-light-strong);
     }
 
     .bank-card-top {
@@ -945,13 +845,30 @@
       gap: 1rem;
       padding-bottom: 1.1rem;
       margin-bottom: 1.15rem;
-      border-bottom: 1px solid var(--border-on-light);
+      border-bottom: 1px solid var(--glass-border-light);
     }
 
-    .bank-logo {
+    .bank-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+    }
+
+    .bank-logo-img {
       height: 28px;
       width: auto;
+      max-width: 120px;
+      object-fit: contain;
       display: block;
+    }
+
+    .bank-logo-fallback {
+      display: none;
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--charcoal);
     }
 
     .bank-type {
@@ -985,10 +902,10 @@
       justify-content: center;
       gap: 0.5rem;
       width: 100%;
-      padding: 0.78rem 1.35rem;
+      padding: 0.8rem 1.35rem;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border-on-light-strong);
-      background: var(--ivory);
+      border: 1px solid var(--glass-border-light-strong);
+      background: rgba(255, 255, 255, 0.78);
       color: var(--charcoal);
       font-family: var(--font-body);
       font-size: 0.75rem;
@@ -996,13 +913,17 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.18s ease;
     }
 
     .btn-copy-account:hover {
       background-color: var(--charcoal);
       border-color: var(--charcoal);
       color: var(--ivory);
+    }
+
+    .btn-copy-account:active {
+      transform: scale(0.98);
     }
 
     .btn-copy-account.is-copied {
@@ -1012,15 +933,198 @@
     }
 
     /* ==========================================================================
-       SECTION 8 — KARTU UCAPAN & DOA RESTU + PENUTUP
+       SECTION 7 — RSVP & KARTU UCAPAN (UNIFIED FORM + LIVE GOOGLE SHEETS)
        ========================================================================== */
-    .wishes-container {
+    .rsvp-container {
       max-width: 760px;
     }
 
-    .wishes-form-wrap {
+    .form-wrap {
       max-width: 580px;
-      margin: 0 auto 2.5rem;
+      margin: 0 auto 2.75rem;
+    }
+
+    .form-card {
+      padding: clamp(1.85rem, 5vw, 2.55rem) clamp(1.35rem, 4.5vw, 2.25rem);
+      text-align: left;
+    }
+
+    .form-group {
+      margin-bottom: 1.3rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--stone-light);
+      margin-bottom: 0.55rem;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ivory);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: rgba(250, 247, 245, 0.45);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .form-select option {
+      background-color: var(--crimson-deep);
+      color: var(--ivory);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 110px;
+      line-height: 1.6;
+    }
+
+    /* RSVP Toggle:
+       - Hadir (aktif): Soft Glassmorphism (backdrop-filter: blur + semi-transparent fill)
+       - Tidak Hadir (atau tidak aktif): Stroke / Outline only (border tipis tanpa fill tebal) */
+    .rsvp-toggle-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    .rsvp-toggle-option {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .rsvp-toggle-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .rsvp-toggle-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      padding: 1rem 0.85rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: transparent;
+      color: var(--stone-light);
+      text-align: center;
+      transition: background-color 0.28s var(--ease-out),
+                  border-color 0.28s var(--ease-out),
+                  color 0.28s var(--ease-out),
+                  box-shadow 0.28s ease,
+                  transform 0.2s var(--ease-out);
+    }
+
+    .rsvp-toggle-card:active {
+      transform: scale(0.98);
+    }
+
+    .rsvp-toggle-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .rsvp-toggle-sub {
+      font-size: 0.72rem;
+      font-weight: 300;
+      opacity: 0.78;
+    }
+
+    /* Hadir (aktif): glassmorphism lembut */
+    .rsvp-toggle-option.is-attend input:checked + .rsvp-toggle-card {
+      background: rgba(255, 255, 255, 0.17);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border-color: rgba(255, 255, 255, 0.6);
+      color: var(--ivory);
+      box-shadow: 0 10px 26px rgba(20, 2, 5, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    /* Tidak Hadir (aktif): murni stroke / outline tanpa fill tebal */
+    .rsvp-toggle-option.is-decline input:checked + .rsvp-toggle-card {
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 1.5px solid var(--ivory);
+      color: var(--ivory);
+      box-shadow: none;
+    }
+
+    .rsvp-toggle-option input:focus-visible + .rsvp-toggle-card {
+      outline: 2px solid var(--ivory);
+      outline-offset: 2px;
+    }
+
+    /* Prominent Primary Submit CTA */
+    .form-submit-wrap {
+      margin-top: 1.65rem;
+    }
+
+    .btn-submit-cta {
+      width: 100%;
+      padding: 1.08rem 1.75rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+    }
+
+    .form-notice {
+      margin-top: 1.25rem;
+      padding: 0.95rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--ivory);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      text-align: center;
+      display: none;
+    }
+
+    .form-notice.is-shown {
+      display: block;
+      animation: fadeNotice 0.35s var(--ease-out);
+    }
+
+    @keyframes fadeNotice {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Wishes Grid (1 col mobile, 2 cols desktop) */
+    .wishes-subheading {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--stone-light);
+      margin-bottom: 1.25rem;
     }
 
     .wishes-grid {
@@ -1041,7 +1145,7 @@
     .wishes-status {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 1.75rem 1.25rem;
+      padding: 1.8rem 1.25rem;
       font-size: 0.88rem;
       font-weight: 300;
       color: var(--stone-light);
@@ -1066,7 +1170,7 @@
 
     .wish-meta {
       padding-top: 0.85rem;
-      border-top: 1px solid var(--border-on-dark);
+      border-top: 1px solid var(--glass-border-dark-soft);
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -1091,7 +1195,7 @@
     /* Closing Footer */
     .closing-block {
       padding-top: 2.75rem;
-      border-top: 1px solid var(--border-on-dark);
+      border-top: 1px solid var(--glass-border-dark-soft);
       max-width: 560px;
       margin: 0 auto;
     }
@@ -1127,17 +1231,19 @@
       color: var(--stone-light);
     }
 
-    /* Subtle Toast */
+    /* Subtle Copy Toast */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(max(16px, env(safe-area-inset-bottom)) + 62px);
+      bottom: calc(max(20px, env(safe-area-inset-bottom)) + 76px);
       transform: translate(-50%, 10px);
       z-index: 90;
       padding: 0.65rem 1.25rem;
       border-radius: var(--radius-pill);
-      background: var(--charcoal);
-      border: 1px solid var(--border-on-dark);
+      background: rgba(30, 26, 27, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: var(--ivory);
       font-size: 0.78rem;
       font-weight: 500;
@@ -1154,74 +1260,162 @@
     }
 
     /* ==========================================================================
-       SWIPEABLE MAGNETIC FLOATING BOTTOM NAVBAR
+       LIQUID GLASS FLOATING PILL NAVBAR (TWO-PART + SWIPEABLE MAGNETIC LENS)
        ========================================================================== */
-    .floating-nav {
+    .floating-nav-dock {
       position: fixed;
       left: 50%;
-      bottom: max(16px, env(safe-area-inset-bottom));
+      bottom: max(20px, env(safe-area-inset-bottom));
       transform: translateX(-50%);
-      z-index: 50;
+      z-index: 60;
       display: flex;
       align-items: center;
-      padding: 4px;
+      gap: 10px;
+      max-width: calc(100vw - 1.5rem);
+    }
+
+    /* Main Liquid Glass Capsule */
+    .liquid-nav-pill {
+      position: relative;
+      height: 62px;
+      padding: 6px;
       border-radius: var(--radius-pill);
-      background: rgba(32, 28, 29, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-on-dark);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-      max-width: calc(100vw - 1.25rem);
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.42);
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
       cursor: grab;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
     }
 
-    .floating-nav.is-dragging {
+    .liquid-nav-pill.is-dragging {
       cursor: grabbing;
     }
 
-    .nav-indicator {
+    /* Adaptive frosted tint over light ivory sections for crisp legibility */
+    .floating-nav-dock.is-on-light .liquid-nav-pill,
+    .floating-nav-dock.is-on-light .nav-circle-btn {
+      background: rgba(30, 26, 27, 0.56);
+      border-color: rgba(255, 255, 255, 0.26);
+    }
+
+    /* Liquid Glass Lens Indicator */
+    .nav-lens {
       position: absolute;
-      top: 4px;
-      bottom: 4px;
+      top: 6px;
+      bottom: 6px;
       left: 0;
       border-radius: var(--radius-pill);
-      background-color: var(--ivory);
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), 0 4px 14px rgba(0, 0, 0, 0.16);
       z-index: 1;
       pointer-events: none;
       will-change: transform, width;
-      transition: transform 0.38s var(--ease-magnetic), width 0.32s var(--ease-out);
+      transition: transform 0.46s var(--ease-spring), width 0.34s var(--ease-out);
     }
 
-    .floating-nav.is-dragging .nav-indicator {
+    .liquid-nav-pill.is-dragging .nav-lens {
       transition: width 0.14s ease;
     }
 
-    .floating-nav a {
+    .liquid-nav-pill a {
       position: relative;
       z-index: 2;
-      padding: 0.48rem 0.76rem;
+      height: 100%;
+      min-width: 64px;
+      padding: 0 0.72rem;
       border-radius: var(--radius-pill);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      color: var(--stone-light);
-      white-space: nowrap;
-      transition: color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: rgba(250, 247, 245, 0.76);
+      text-decoration: none;
+      transition: color 0.2s ease, transform 0.2s ease;
       -webkit-user-drag: none;
     }
 
-    .floating-nav a.is-active {
-      color: var(--charcoal);
+    .liquid-nav-pill a svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .liquid-nav-pill a span {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .liquid-nav-pill a.is-active {
+      color: var(--ivory-pure);
+    }
+
+    .liquid-nav-pill a.is-active span {
       font-weight: 600;
     }
 
-    @media (max-width: 400px) {
-      .floating-nav a {
-        padding: 0.44rem 0.56rem;
-        font-size: 0.65rem;
+    /* Separate Liquid Glass Circular Shortcut Button (Right — RSVP & Ucapan) */
+    .nav-circle-btn {
+      height: 62px;
+      width: 62px;
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.42);
+      color: var(--ivory);
+      transition: transform 0.24s var(--ease-spring), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .nav-circle-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .nav-circle-btn:active {
+      transform: scale(0.93);
+    }
+
+    .nav-circle-btn.is-active {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.48);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      color: var(--ivory-pure);
+    }
+
+    @media (max-width: 390px) {
+      .floating-nav-dock {
+        gap: 8px;
+      }
+      .liquid-nav-pill {
+        height: 60px;
+      }
+      .liquid-nav-pill a {
+        min-width: 56px;
+        padding: 0 0.5rem;
+      }
+      .nav-circle-btn {
+        height: 60px;
+        width: 60px;
       }
     }
 
@@ -1231,10 +1425,10 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 100;
+      z-index: 1000;
       background: rgba(20, 16, 17, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1253,9 +1447,9 @@
       position: relative;
       max-width: min(92vw, 500px);
       max-height: 86svh;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--border-on-dark-strong);
+      border: 1px solid var(--glass-border-dark);
       background: var(--charcoal);
     }
 
@@ -1272,8 +1466,8 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 1px solid var(--border-on-dark-strong);
-      background: rgba(32, 28, 29, 0.82);
+      border: 1px solid var(--glass-border-dark);
+      background: rgba(30, 26, 27, 0.8);
       color: var(--ivory);
       font-size: 1.2rem;
       line-height: 1;
@@ -1306,7 +1500,8 @@
         transform: none;
         transition: none;
       }
-      .scroll-cue {
+      .scroll-cue,
+      .music-toggle.is-playing .music-icon {
         animation: none;
       }
     }
@@ -1314,10 +1509,30 @@
 </head>
 <body>
 
+  <!-- Background Music (Relative Path for GitHub Pages) -->
+  <audio id="bg-music" src="assets/backsound.mp3" loop preload="auto"></audio>
+
+  <!-- Floating Liquid Glass Music Play/Pause Button -->
+  <button
+    type="button"
+    id="music-toggle"
+    class="music-toggle"
+    aria-label="Putar atau jeda musik latar"
+    aria-pressed="false"
+    title="Putar / Jeda Musik"
+  >
+    <span class="music-icon" id="music-icon" aria-hidden="true">
+      <!-- Default Play / Music Note Icon -->
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+      </svg>
+    </span>
+  </button>
+
   <!-- ======================================================================
        SECTION 1: HERO / SAMPUL
        ====================================================================== -->
-  <header id="beranda" class="section surface-crimson hero-section">
+  <header id="beranda" class="section surface-crimson hero-section" data-surface="dark">
     <div class="container">
       <div class="hero-crest reveal" aria-hidden="true">P &amp; P</div>
 
@@ -1333,7 +1548,7 @@
         <span class="name-unit">Padillah Ilham Abdullah</span>
       </p>
 
-      <div class="card-dark hero-summary reveal">
+      <div class="glass-dark hero-summary reveal">
         <p class="hero-date-day">Save The Date</p>
         <p class="hero-date-main">Jumat, 15 Januari 2027</p>
         <p class="hero-date-sub">Pukul 07.00 WIB s.d. selesai &bull; Jalan Lapangan Kobra RT 002 RW 005</p>
@@ -1355,7 +1570,7 @@
     <!-- ====================================================================
          SECTION 2: MEMPELAI & ORANG TUA
          ==================================================================== -->
-    <section id="mempelai" class="section surface-cream" aria-labelledby="judul-mempelai">
+    <section id="mempelai" class="section surface-cream" data-surface="light" aria-labelledby="judul-mempelai">
       <div class="container">
         <div class="section-header reveal">
           <span class="header-rule" aria-hidden="true"></span>
@@ -1369,7 +1584,7 @@
         </p>
 
         <div class="couple-stack">
-          <article class="card-light person-card reveal">
+          <article class="glass-light person-card reveal">
             <p class="person-role">Mempelai Wanita</p>
             <h3 class="person-name">Diajeng Putri Erdiyanti</h3>
             <span class="person-nickname">Putri</span>
@@ -1380,7 +1595,7 @@
 
           <div class="couple-ampersand reveal" aria-hidden="true">&amp;</div>
 
-          <article class="card-light person-card reveal">
+          <article class="glass-light person-card reveal">
             <p class="person-role">Mempelai Pria</p>
             <h3 class="person-name">Padillah Ilham Abdullah</h3>
             <span class="person-nickname">Padil</span>
@@ -1400,7 +1615,7 @@
     <!-- ====================================================================
          SECTION 3: POTRET MEMPELAI (2 FOTO PROPORTIONAL 2:3)
          ==================================================================== -->
-    <section id="galeri" class="section surface-crimson" aria-labelledby="judul-galeri">
+    <section id="galeri" class="section surface-crimson" data-surface="dark" aria-labelledby="judul-galeri">
       <div class="container">
         <div class="section-header reveal">
           <span class="header-rule" aria-hidden="true"></span>
@@ -1409,14 +1624,14 @@
         </div>
 
         <div class="gallery-grid">
-          <figure class="card-dark photo-card reveal" data-lightbox="assets/foto-mempelai-1.jpg" tabindex="0" role="button" aria-label="Perbesar foto Putri dan Padil 1">
+          <figure class="glass-dark photo-card reveal" data-lightbox="assets/foto-mempelai-1.jpg" tabindex="0" role="button" aria-label="Perbesar foto Putri dan Padil 1">
             <div class="photo-frame">
               <img src="assets/foto-mempelai-1.jpg" alt="Potret Diajeng Putri Erdiyanti dan Padillah Ilham Abdullah" loading="lazy" />
             </div>
             <figcaption class="photo-caption">Putri &amp; Padil</figcaption>
           </figure>
 
-          <figure class="card-dark photo-card reveal" data-lightbox="assets/foto-mempelai-2.jpg" tabindex="0" role="button" aria-label="Perbesar foto Putri dan Padil 2">
+          <figure class="glass-dark photo-card reveal" data-lightbox="assets/foto-mempelai-2.jpg" tabindex="0" role="button" aria-label="Perbesar foto Putri dan Padil 2">
             <div class="photo-frame">
               <img src="assets/foto-mempelai-2.jpg" alt="Potret bergandengan tangan Diajeng Putri Erdiyanti dan Padillah Ilham Abdullah" loading="lazy" />
             </div>
@@ -1431,7 +1646,7 @@
     <!-- ====================================================================
          SECTION 4: WAKTU & ACARA + COUNTDOWN
          ==================================================================== -->
-    <section id="acara" class="section surface-crimson-alt" aria-labelledby="judul-acara">
+    <section id="acara" class="section surface-crimson-alt" data-surface="dark" aria-labelledby="judul-acara">
       <div class="container">
         <div class="section-header reveal">
           <span class="header-rule" aria-hidden="true"></span>
@@ -1439,7 +1654,7 @@
           <h2 id="judul-acara" class="section-title">Waktu &amp; Tempat</h2>
         </div>
 
-        <article class="card-dark event-card reveal">
+        <article class="glass-dark event-card reveal">
           <p class="event-badge">Hari Bahagia</p>
           <h3 class="event-date-highlight">Jumat, 15 Januari 2027</h3>
 
@@ -1459,19 +1674,19 @@
 
         <!-- Hitung Mundur -->
         <div class="countdown-grid reveal" aria-label="Hitung mundur menuju hari pernikahan">
-          <div class="card-dark countdown-box">
+          <div class="glass-dark countdown-box">
             <span class="countdown-num" id="cd-days">00</span>
             <span class="countdown-label">Hari</span>
           </div>
-          <div class="card-dark countdown-box">
+          <div class="glass-dark countdown-box">
             <span class="countdown-num" id="cd-hours">00</span>
             <span class="countdown-label">Jam</span>
           </div>
-          <div class="card-dark countdown-box">
+          <div class="glass-dark countdown-box">
             <span class="countdown-num" id="cd-minutes">00</span>
             <span class="countdown-label">Menit</span>
           </div>
-          <div class="card-dark countdown-box">
+          <div class="glass-dark countdown-box">
             <span class="countdown-num" id="cd-seconds">00</span>
             <span class="countdown-label">Detik</span>
           </div>
@@ -1500,7 +1715,7 @@
     <!-- ====================================================================
          SECTION 5: LOKASI / GOOGLE MAPS
          ==================================================================== -->
-    <section id="lokasi" class="section surface-cream" aria-labelledby="judul-lokasi">
+    <section id="lokasi" class="section surface-cream" data-surface="light" aria-labelledby="judul-lokasi">
       <div class="container">
         <div class="section-header reveal">
           <span class="header-rule" aria-hidden="true"></span>
@@ -1513,7 +1728,7 @@
           <p class="address-note">Gunakan peta di bawah ini untuk mempermudah perjalanan menuju lokasi acara.</p>
         </div>
 
-        <div class="map-container reveal">
+        <div class="glass-light map-container reveal">
           <div class="map-inner">
             <iframe
               class="map-iframe"
@@ -1545,76 +1760,9 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 6: RSVP (KONFIRMASI KEHADIRAN)
+         SECTION 6: AMPLOP DIGITAL / TANDA KASIH (BRI & DANA + SLOT LOGO IMG)
          ==================================================================== -->
-    <section id="rsvp" class="section surface-crimson" aria-labelledby="judul-rsvp">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="header-rule" aria-hidden="true"></span>
-          <span class="section-kicker">Konfirmasi Kehadiran</span>
-          <h2 id="judul-rsvp" class="section-title">RSVP</h2>
-        </div>
-
-        <form id="rsvp-form" class="card-dark form-card reveal" novalidate>
-          <div class="form-group">
-            <label for="rsvp-name" class="form-label">Nama Tamu</label>
-            <input
-              type="text"
-              id="rsvp-name"
-              name="name"
-              class="form-input"
-              placeholder="Masukkan nama lengkap Anda"
-              required
-              autocomplete="name"
-            />
-          </div>
-
-          <div class="form-group">
-            <span class="form-label">Status Kehadiran</span>
-            <div class="rsvp-toggle-group" role="radiogroup" aria-label="Status Kehadiran">
-              <label class="rsvp-toggle-option is-attend">
-                <input type="radio" name="attendance" value="Hadir" checked />
-                <span class="rsvp-toggle-card">
-                  <span class="rsvp-toggle-title">Hadir</span>
-                  <span class="rsvp-toggle-sub">Insya Allah datang</span>
-                </span>
-              </label>
-              <label class="rsvp-toggle-option is-decline">
-                <input type="radio" name="attendance" value="Tidak Hadir" />
-                <span class="rsvp-toggle-card">
-                  <span class="rsvp-toggle-title">Tidak Hadir</span>
-                  <span class="rsvp-toggle-sub">Kirim doa dari jauh</span>
-                </span>
-              </label>
-            </div>
-          </div>
-
-          <div class="form-group" id="rsvp-guests-group">
-            <label for="rsvp-guests" class="form-label">Jumlah Tamu / Pendamping</label>
-            <select id="rsvp-guests" name="guests" class="form-select">
-              <option value="1">1 Orang</option>
-              <option value="2">2 Orang</option>
-              <option value="3">3 Orang</option>
-              <option value="4">4 Orang</option>
-              <option value="5">5 Orang</option>
-            </select>
-          </div>
-
-          <div class="form-submit-wrap">
-            <button type="submit" id="btn-submit-rsvp" class="btn-primary-pill">
-              <span>Kirim Konfirmasi</span>
-            </button>
-          </div>
-
-          <div id="rsvp-notice" class="form-notice" role="status" aria-live="polite"></div>
-        </form>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 7: AMPLOP DIGITAL / TANDA KASIH (LOGO BRI & DANA)
-         ==================================================================== -->
-    <section id="hadiah" class="section surface-cream" aria-labelledby="judul-hadiah">
+    <section id="hadiah" class="section surface-cream" data-surface="light" aria-labelledby="judul-hadiah">
       <div class="container">
         <div class="section-header reveal">
           <span class="header-rule" aria-hidden="true"></span>
@@ -1628,14 +1776,17 @@
 
         <div class="gift-grid">
           <!-- Kartu Bank BRI -->
-          <article class="card-light bank-card reveal">
+          <article class="glass-light bank-card reveal">
             <div class="bank-card-top">
-              <svg class="bank-logo" viewBox="0 0 116 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Bank BRI">
-                <rect x="0" y="2" width="28" height="28" rx="6" fill="#00529C"/>
-                <path d="M7.5 9.5H15.2C17.4 9.5 18.8 10.7 18.8 12.6C18.8 14 18 15 16.7 15.4C18.3 15.8 19.3 17 19.3 18.7C19.3 20.9 17.7 22.5 15.1 22.5H7.5V9.5ZM10.4 14.4H14.5C15.5 14.4 16.1 13.8 16.1 13C16.1 12.1 15.5 11.6 14.5 11.6H10.4V14.4ZM10.4 20.4H14.8C15.9 20.4 16.5 19.8 16.5 18.7C16.5 17.6 15.8 17 14.7 17H10.4V20.4Z" fill="#FFFFFF"/>
-                <rect x="20.6" y="9.5" width="2.5" height="13" rx="0.8" fill="#F37021"/>
-                <text x="36" y="23" fill="#00529C" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="0.06em">BRI</text>
-              </svg>
+              <div class="bank-logo-wrap">
+                <img
+                  src="assets/logo-bri.png"
+                  alt="Logo Bank BRI"
+                  class="bank-logo-img"
+                  onerror="if(!this.dataset.svgFallback){this.dataset.svgFallback='1';this.src='assets/logo-bri.svg';return;}this.style.display='none';this.nextElementSibling.style.display='inline-block';"
+                />
+                <span class="bank-logo-fallback">BRI</span>
+              </div>
               <span class="bank-type">Transfer Bank</span>
             </div>
             <p class="bank-number">7255 0102 2114 530</p>
@@ -1655,13 +1806,17 @@
           </article>
 
           <!-- Kartu E-Wallet DANA -->
-          <article class="card-light bank-card reveal">
+          <article class="glass-light bank-card reveal">
             <div class="bank-card-top">
-              <svg class="bank-logo" viewBox="0 0 124 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo DANA">
-                <circle cx="15" cy="16" r="14" fill="#118EEA"/>
-                <path d="M7.5 14.3C9.6 12.8 11.8 12.8 14.2 14C16.5 15.1 18.6 15.2 21.8 13.7C22.2 13.5 22.6 13.8 22.6 14.3V18.3C22.6 18.6 22.4 18.9 22.1 19C19.2 20.5 16.9 20.5 14.3 19.3C11.9 18.1 9.8 18.2 7.5 19.6C7.1 19.8 6.7 19.5 6.7 19.1V15.1C6.7 14.8 7 14.5 7.5 14.3Z" fill="#FFFFFF"/>
-                <text x="36" y="22.5" fill="#118EEA" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="0.05em">DANA</text>
-              </svg>
+              <div class="bank-logo-wrap">
+                <img
+                  src="assets/logo-dana.png"
+                  alt="Logo DANA"
+                  class="bank-logo-img"
+                  onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';"
+                />
+                <span class="bank-logo-fallback">DANA</span>
+              </div>
               <span class="bank-type">E-Wallet</span>
             </div>
             <p class="bank-number">088211705216</p>
@@ -1684,35 +1839,68 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 8: KARTU UCAPAN & DOA RESTU + PENUTUP
+         SECTION 7: RSVP & KARTU UCAPAN (GOOGLE SHEETS LIVE) + PENUTUP
          ==================================================================== -->
-    <section id="ucapan" class="section surface-crimson-alt" aria-labelledby="judul-ucapan">
-      <div class="container wishes-container">
+    <section id="rsvp" class="section surface-crimson-alt" data-surface="dark" aria-labelledby="judul-rsvp">
+      <div class="container rsvp-container">
         <div class="section-header reveal">
           <span class="header-rule" aria-hidden="true"></span>
-          <span class="section-kicker">Doa Restu</span>
-          <h2 id="judul-ucapan" class="section-title">Kartu Ucapan</h2>
+          <span class="section-kicker">Konfirmasi &amp; Doa Restu</span>
+          <h2 id="judul-rsvp" class="section-title">RSVP &amp; Ucapan</h2>
         </div>
 
-        <div class="wishes-form-wrap reveal">
-          <form id="wish-form" class="card-dark form-card" novalidate>
+        <div class="form-wrap reveal">
+          <form id="rsvp-wish-form" class="glass-dark form-card" novalidate>
             <div class="form-group">
-              <label for="wish-name" class="form-label">Nama Tamu</label>
+              <label for="guest-name" class="form-label">Nama Tamu</label>
               <input
                 type="text"
-                id="wish-name"
-                name="wishName"
+                id="guest-name"
+                name="nama"
                 class="form-input"
-                placeholder="Nama Anda"
+                placeholder="Masukkan nama lengkap Anda"
                 required
+                autocomplete="name"
               />
             </div>
 
             <div class="form-group">
-              <label for="wish-message" class="form-label">Ucapan &amp; Doa Restu</label>
+              <span class="form-label">Status Kehadiran</span>
+              <div class="rsvp-toggle-group" role="radiogroup" aria-label="Status Kehadiran">
+                <label class="rsvp-toggle-option is-attend">
+                  <input type="radio" name="status" value="Hadir" checked />
+                  <span class="rsvp-toggle-card">
+                    <span class="rsvp-toggle-title">Hadir</span>
+                    <span class="rsvp-toggle-sub">Insya Allah datang</span>
+                  </span>
+                </label>
+                <label class="rsvp-toggle-option is-decline">
+                  <input type="radio" name="status" value="Tidak Hadir" />
+                  <span class="rsvp-toggle-card">
+                    <span class="rsvp-toggle-title">Tidak Hadir</span>
+                    <span class="rsvp-toggle-sub">Kirim doa dari jauh</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group" id="rsvp-guests-group">
+              <label for="guest-count" class="form-label">Jumlah Tamu / Pendamping</label>
+              <select id="guest-count" name="jumlah" class="form-select">
+                <option value="1">1 Orang</option>
+                <option value="2">2 Orang</option>
+                <option value="3">3 Orang</option>
+                <option value="4">4 Orang</option>
+                <option value="5">5 Orang</option>
+              </select>
+            </div>
+
+            <!-- Kolom Pesan & Kesan / Ucapan & Doa Restu selalu terbuka & aktif meski memilih Tidak Hadir -->
+            <div class="form-group">
+              <label for="guest-message" class="form-label">Pesan &amp; Kesan / Ucapan &amp; Doa Restu</label>
               <textarea
-                id="wish-message"
-                name="wishMessage"
+                id="guest-message"
+                name="ucapan"
                 class="form-textarea"
                 placeholder="Tuliskan ucapan dan doa terbaik untuk Putri &amp; Padil..."
                 required
@@ -1720,16 +1908,17 @@
             </div>
 
             <div class="form-submit-wrap">
-              <button type="submit" id="btn-submit-wish" class="btn-primary-pill">
-                <span>Kirim Ucapan</span>
+              <button type="submit" id="btn-submit-rsvp" class="btn-primary-pill btn-submit-cta">
+                <span>Kirim Ucapan &amp; Konfirmasi</span>
               </button>
             </div>
 
-            <div id="wish-notice" class="form-notice" role="status" aria-live="polite"></div>
+            <div id="rsvp-notice" class="form-notice" role="status" aria-live="polite"></div>
           </form>
         </div>
 
-        <!-- Daftar Kartu Ucapan (100% data asli dari Google Sheets) -->
+        <p class="wishes-subheading reveal">Ucapan &amp; Doa Restu</p>
+        <!-- Daftar Kartu Ucapan (100% Data Asli Google Sheets, 1 kolom HP / 2 kolom desktop) -->
         <div id="wishes-grid" class="wishes-grid reveal" aria-live="polite"></div>
 
         <footer class="closing-block reveal">
@@ -1743,16 +1932,61 @@
     </section>
   </main>
 
-  <!-- Swipeable Magnetic Floating Bottom Navbar -->
-  <nav id="floating-nav" class="floating-nav" aria-label="Navigasi Undangan">
-    <span id="nav-indicator" class="nav-indicator" aria-hidden="true"></span>
-    <a href="#beranda" class="is-active">Beranda</a>
-    <a href="#mempelai">Mempelai</a>
-    <a href="#acara">Acara</a>
-    <a href="#lokasi">Lokasi</a>
-    <a href="#rsvp">RSVP</a>
-    <a href="#ucapan">Ucapan</a>
-  </nav>
+  <!-- Two-Part Liquid Glass Floating Pill Bottom Navbar -->
+  <div id="floating-nav-dock" class="floating-nav-dock">
+    <nav id="liquid-nav-pill" class="liquid-nav-pill" aria-label="Navigasi Utama Undangan">
+      <span id="nav-lens" class="nav-lens" aria-hidden="true"></span>
+
+      <a href="#beranda" class="is-active" data-nav-index="0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+        <span>Beranda</span>
+      </a>
+
+      <a href="#mempelai" data-nav-index="1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <span>Mempelai</span>
+      </a>
+
+      <a href="#acara" data-nav-index="2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Acara</span>
+      </a>
+
+      <a href="#hadiah" data-nav-index="3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 12 20 22 4 22 4 12"></polyline>
+          <rect x="2" y="7" width="20" height="5"></rect>
+          <line x1="12" y1="22" x2="12" y2="7"></line>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+        </svg>
+        <span>Kado</span>
+      </a>
+    </nav>
+
+    <!-- Separate Circular Liquid Glass Shortcut to RSVP & Ucapan (Icon Only) -->
+    <a
+      href="#rsvp"
+      id="nav-rsvp-btn"
+      class="nav-circle-btn"
+      aria-label="Menuju RSVP dan Kartu Ucapan"
+      title="RSVP & Ucapan"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+      </svg>
+    </a>
+  </div>
 
   <!-- Toast Notification -->
   <div id="copy-toast" class="toast" role="status" aria-live="polite">Berhasil disalin</div>
@@ -1820,22 +2054,125 @@
       items.forEach(function (el) { observer.observe(el); });
     })();
 
-    // 3. Swipeable Magnetic Floating Bottom Navbar
-    (function initMagneticNav() {
-      const nav = document.getElementById('floating-nav');
-      const indicator = document.getElementById('nav-indicator');
-      const links = Array.from(nav.querySelectorAll('a'));
+    // 3. Background Music Autoplay + Liquid Glass Play/Pause Toggle
+    (function initBackgroundMusic() {
+      const audio = document.getElementById('bg-music');
+      const toggleBtn = document.getElementById('music-toggle');
+      const iconWrap = document.getElementById('music-icon');
+      const openBtn = document.getElementById('btn-buka-undangan');
+
+      audio.volume = 0.5;
+      let userManuallyPaused = false;
+
+      const PLAY_ICON =
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+        '<polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
+
+      const PAUSE_DISC_ICON =
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+        '<circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5"></circle></svg>';
+
+      function syncUI(isPlaying) {
+        toggleBtn.classList.toggle('is-playing', isPlaying);
+        toggleBtn.setAttribute('aria-pressed', String(isPlaying));
+        iconWrap.innerHTML = isPlaying ? PAUSE_DISC_ICON : PLAY_ICON;
+      }
+
+      function removeFallbackListeners() {
+        window.removeEventListener('click', handleFirstInteraction);
+        window.removeEventListener('touchstart', handleFirstInteraction);
+        window.removeEventListener('scroll', handleFirstInteraction);
+      }
+
+      function tryPlayMusic() {
+        if (!audio.paused) {
+          syncUI(true);
+          removeFallbackListeners();
+          return;
+        }
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(function () {
+              syncUI(true);
+              removeFallbackListeners();
+            })
+            .catch(function () {
+              syncUI(false);
+            });
+        }
+      }
+
+      function handleFirstInteraction(e) {
+        if (userManuallyPaused) {
+          removeFallbackListeners();
+          return;
+        }
+        if (e && e.target && toggleBtn.contains(e.target)) return;
+        tryPlayMusic();
+      }
+
+      // Langsung putar saat tombol "Buka Undangan" diklik
+      if (openBtn) {
+        openBtn.addEventListener('click', function () {
+          userManuallyPaused = false;
+          tryPlayMusic();
+        });
+      }
+
+      // Fallback sekali jalan jika tamu langsung menyentuh layar / scroll
+      window.addEventListener('click', handleFirstInteraction, { passive: true });
+      window.addEventListener('touchstart', handleFirstInteraction, { passive: true });
+      window.addEventListener('scroll', handleFirstInteraction, { passive: true });
+
+      // Tombol kontrol Play/Pause mengambang
+      toggleBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (audio.paused) {
+          userManuallyPaused = false;
+          tryPlayMusic();
+        } else {
+          userManuallyPaused = true;
+          audio.pause();
+          syncUI(false);
+          removeFallbackListeners();
+        }
+      });
+
+      audio.addEventListener('play', function () { syncUI(true); });
+      audio.addEventListener('pause', function () { syncUI(false); });
+    })();
+
+    // 4. Liquid Glass Floating Pill Navbar (Swipeable + Magnetic Lens Snap)
+    (function initLiquidGlassNav() {
+      const dock = document.getElementById('floating-nav-dock');
+      const pill = document.getElementById('liquid-nav-pill');
+      const lens = document.getElementById('nav-lens');
+      const links = Array.from(pill.querySelectorAll('a'));
+      const rsvpBtn = document.getElementById('nav-rsvp-btn');
+      const musicBtn = document.getElementById('music-toggle');
       const sections = document.querySelectorAll('header[id], section[id]');
 
       let activeIndex = 0;
       let isDragging = false;
       let hasDragged = false;
       let startX = 0;
-      let currentIndicatorLeft = 0;
-      let currentIndicatorWidth = 0;
+      let currentLeft = 0;
+      let currentWidth = 0;
       let suppressObserverUntil = 0;
 
-      function getLinkMetrics(index) {
+      // Peta seksi halaman ke indeks kapsul utama (atau tombol lingkaran RSVP)
+      const sectionMap = {
+        beranda: 0,
+        mempelai: 1,
+        galeri: 1,
+        acara: 2,
+        lokasi: 2,
+        hadiah: 3,
+        rsvp: 'rsvp'
+      };
+
+      function getMetrics(index) {
         const el = links[index];
         return {
           left: el.offsetLeft,
@@ -1844,22 +2181,24 @@
         };
       }
 
-      function setActiveVisual(index) {
+      function setActiveVisual(index, isRsvpActive) {
         links.forEach(function (link, i) {
-          link.classList.toggle('is-active', i === index);
+          link.classList.toggle('is-active', !isRsvpActive && i === index);
         });
+        rsvpBtn.classList.toggle('is-active', Boolean(isRsvpActive));
+        lens.style.opacity = isRsvpActive ? '0.35' : '1';
       }
 
       function snapToIndex(index, shouldScroll) {
         const clamped = Math.max(0, Math.min(links.length - 1, index));
         activeIndex = clamped;
-        const m = getLinkMetrics(clamped);
-        currentIndicatorLeft = m.left;
-        currentIndicatorWidth = m.width;
+        const m = getMetrics(clamped);
+        currentLeft = m.left;
+        currentWidth = m.width;
 
-        indicator.style.width = m.width + 'px';
-        indicator.style.transform = 'translateX(' + m.left + 'px)';
-        setActiveVisual(clamped);
+        lens.style.width = m.width + 'px';
+        lens.style.transform = 'translateX(' + m.left + 'px) scale(1)';
+        setActiveVisual(clamped, false);
 
         if (shouldScroll) {
           const targetId = links[clamped].getAttribute('href').slice(1);
@@ -1871,11 +2210,11 @@
         }
       }
 
-      function findNearestIndexByCenter(centerX) {
+      function findNearestIndex(centerX) {
         let bestIdx = 0;
         let bestDist = Infinity;
         for (let i = 0; i < links.length; i++) {
-          const dist = Math.abs(getLinkMetrics(i).center - centerX);
+          const dist = Math.abs(getMetrics(i).center - centerX);
           if (dist < bestDist) {
             bestDist = dist;
             bestIdx = i;
@@ -1884,71 +2223,71 @@
         return bestIdx;
       }
 
-      function moveIndicatorToPointer(clientX) {
-        const navRect = nav.getBoundingClientRect();
-        const pointerX = clientX - navRect.left;
-        const nearestIdx = findNearestIndexByCenter(pointerX);
-        const targetWidth = getLinkMetrics(nearestIdx).width;
-        const firstLeft = getLinkMetrics(0).left;
-        const lastMetrics = getLinkMetrics(links.length - 1);
-        const maxLeft = lastMetrics.left + lastMetrics.width - targetWidth;
+      function dragLensTo(clientX) {
+        const rect = pill.getBoundingClientRect();
+        const pointerX = clientX - rect.left;
+        const nearestIdx = findNearestIndex(pointerX);
+        const targetWidth = getMetrics(nearestIdx).width;
+        const firstLeft = getMetrics(0).left;
+        const lastM = getMetrics(links.length - 1);
+        const maxLeft = lastM.left + lastM.width - targetWidth;
 
         const desiredLeft = Math.max(firstLeft, Math.min(maxLeft, pointerX - targetWidth / 2));
-        currentIndicatorLeft = desiredLeft;
-        currentIndicatorWidth = targetWidth;
+        currentLeft = desiredLeft;
+        currentWidth = targetWidth;
 
-        indicator.style.width = targetWidth + 'px';
-        indicator.style.transform = 'translateX(' + desiredLeft + 'px)';
-        setActiveVisual(nearestIdx);
+        lens.style.opacity = '1';
+        lens.style.width = targetWidth + 'px';
+        lens.style.transform = 'translateX(' + desiredLeft + 'px) scale(1.06)';
+        setActiveVisual(nearestIdx, false);
       }
 
-      nav.addEventListener('pointerdown', function (e) {
+      pill.addEventListener('pointerdown', function (e) {
         if (e.button !== 0 && e.pointerType === 'mouse') return;
         isDragging = true;
         hasDragged = false;
         startX = e.clientX;
-        nav.classList.add('is-dragging');
-        if (nav.setPointerCapture) {
-          try { nav.setPointerCapture(e.pointerId); } catch (err) {}
+        pill.classList.add('is-dragging');
+        if (pill.setPointerCapture) {
+          try { pill.setPointerCapture(e.pointerId); } catch (err) {}
         }
       });
 
-      nav.addEventListener('pointermove', function (e) {
+      pill.addEventListener('pointermove', function (e) {
         if (!isDragging) return;
         if (Math.abs(e.clientX - startX) > 6) {
           hasDragged = true;
         }
         if (hasDragged) {
-          moveIndicatorToPointer(e.clientX);
+          dragLensTo(e.clientX);
         }
       });
 
       function finishDrag(e) {
         if (!isDragging) return;
         isDragging = false;
-        nav.classList.remove('is-dragging');
+        pill.classList.remove('is-dragging');
 
         if (hasDragged) {
-          const centerX = currentIndicatorLeft + currentIndicatorWidth / 2;
-          const snappedIdx = findNearestIndexByCenter(centerX);
+          const centerX = currentLeft + currentWidth / 2;
+          const snappedIdx = findNearestIndex(centerX);
           snapToIndex(snappedIdx, true);
         } else {
-          const navRect = nav.getBoundingClientRect();
-          const tapX = e.clientX - navRect.left;
-          const tappedIdx = findNearestIndexByCenter(tapX);
+          const rect = pill.getBoundingClientRect();
+          const tapX = e.clientX - rect.left;
+          const tappedIdx = findNearestIndex(tapX);
           snapToIndex(tappedIdx, true);
         }
       }
 
-      nav.addEventListener('pointerup', finishDrag);
-      nav.addEventListener('pointercancel', function () {
+      pill.addEventListener('pointerup', finishDrag);
+      pill.addEventListener('pointercancel', function () {
         if (!isDragging) return;
         isDragging = false;
-        nav.classList.remove('is-dragging');
+        pill.classList.remove('is-dragging');
         snapToIndex(activeIndex, false);
       });
 
-      // Cegah loncatan default agar klik & swipe sama-sama menggunakan animasi magnetik
       links.forEach(function (link, idx) {
         link.addEventListener('click', function (e) {
           e.preventDefault();
@@ -1958,35 +2297,49 @@
         });
       });
 
-      // Sinkronkan indikator saat pengguna menggulir halaman
+      // Tombol lingkaran kanan menuju RSVP & Ucapan
+      rsvpBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetEl = document.getElementById('rsvp');
+        if (targetEl) {
+          suppressObserverUntil = Date.now() + 850;
+          setActiveVisual(activeIndex, true);
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      // Sinkronisasi otomatis saat pengguna menggulir halaman + adaptasi tema kaca atas/bawah
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
           function (entries) {
-            if (isDragging || Date.now() < suppressObserverUntil) return;
             entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                const id = entry.target.getAttribute('id');
-                const idx = links.findIndex(function (l) {
-                  return l.getAttribute('href') === '#' + id;
-                });
-                if (idx !== -1 && idx !== activeIndex) {
-                  snapToIndex(idx, false);
-                }
+              if (!entry.isIntersecting) return;
+              const surface = entry.target.getAttribute('data-surface');
+              const isLight = surface === 'light';
+              dock.classList.toggle('is-on-light', isLight);
+              musicBtn.classList.toggle('is-on-light', isLight);
+
+              if (isDragging || Date.now() < suppressObserverUntil) return;
+              const id = entry.target.getAttribute('id');
+              const mapped = sectionMap[id];
+              if (mapped === 'rsvp') {
+                setActiveVisual(activeIndex, true);
+              } else if (typeof mapped === 'number') {
+                snapToIndex(mapped, false);
               }
             });
           },
-          { threshold: 0.38 }
+          { threshold: 0.4 }
         );
 
         sections.forEach(function (sec) { observer.observe(sec); });
       }
 
-      // Inisialisasi posisi indikator saat halaman siap & saat resize
       requestAnimationFrame(function () { snapToIndex(0, false); });
       window.addEventListener('resize', function () { snapToIndex(activeIndex, false); });
     })();
 
-    // 4. Photo Lightbox
+    // 5. Photo Lightbox
     (function initLightbox() {
       const lightbox = document.getElementById('photo-lightbox');
       const lightboxImg = document.getElementById('lightbox-img');
@@ -2026,7 +2379,7 @@
       });
     })();
 
-    // 5. Toast Helper
+    // 6. Toast Helper
     const showToast = (function () {
       const toastEl = document.getElementById('copy-toast');
       let timer = null;
@@ -2040,31 +2393,79 @@
       };
     })();
 
+    // 7. Salin Nomor Rekening (Amplop Digital)
+    (function initCopyButtons() {
+      const buttons = document.querySelectorAll('.btn-copy-account');
+
+      function fallbackCopy(text) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const text = btn.getAttribute('data-copy');
+          const labelSpan = btn.querySelector('span');
+          const originalText = 'Salin Nomor Rekening';
+
+          function onSuccess() {
+            btn.classList.add('is-copied');
+            if (labelSpan) labelSpan.textContent = 'Berhasil disalin';
+            showToast('Berhasil disalin');
+            setTimeout(function () {
+              btn.classList.remove('is-copied');
+              if (labelSpan) labelSpan.textContent = originalText;
+            }, 2200);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(onSuccess).catch(function () {
+              fallbackCopy(text);
+              onSuccess();
+            });
+          } else {
+            fallbackCopy(text);
+            onSuccess();
+          }
+        });
+      });
+    })();
+
     // =========================================================================
-    // KONFIGURASI GOOGLE SHEETS WEB APP (RSVP & KARTU UCAPAN)
+    // 8. INTEGRASI GOOGLE SHEETS (RSVP & KARTU UCAPAN — TANPA LOCALSTORAGE)
     // =========================================================================
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxRIcKWFlcEXwp_UoSwKpu6YQbYjZRtoC3KNZLcJftAyw6OSYAge4qM75aGw4yMG6l2ng/exec';
 
-    async function postToSheet(payload) {
-      const response = await fetch(SCRIPT_URL, {
-        method: 'POST',
-        body: JSON.stringify(payload),
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-      });
-      if (!response.ok) {
-        throw new Error('Gagal mengirim data (' + response.status + ')');
-      }
-      return response;
-    }
-
-    // 6. Kartu Ucapan & Doa Restu (100% Data Asli dari Google Sheets)
-    const refreshWishes = (function initWishes() {
-      const form = document.getElementById('wish-form');
-      const nameInput = document.getElementById('wish-name');
-      const messageInput = document.getElementById('wish-message');
-      const submitBtn = document.getElementById('btn-submit-wish');
-      const notice = document.getElementById('wish-notice');
+    (function initRsvpAndWishes() {
+      const form = document.getElementById('rsvp-wish-form');
+      const nameInput = document.getElementById('guest-name');
+      const guestsGroup = document.getElementById('rsvp-guests-group');
+      const guestsSelect = document.getElementById('guest-count');
+      const messageInput = document.getElementById('guest-message');
+      const submitBtn = document.getElementById('btn-submit-rsvp');
+      const notice = document.getElementById('rsvp-notice');
       const grid = document.getElementById('wishes-grid');
+      const radios = form.querySelectorAll('input[name="status"]');
+
+      // Hanya sembunyikan/nonaktifkan Jumlah Tamu saat "Tidak Hadir"; kolom Ucapan tetap aktif
+      function syncGuestField() {
+        const selected = form.querySelector('input[name="status"]:checked');
+        const isAttending = !selected || selected.value === 'Hadir';
+        guestsGroup.style.display = isAttending ? 'block' : 'none';
+        guestsSelect.disabled = !isAttending;
+      }
+
+      radios.forEach(function (radio) {
+        radio.addEventListener('change', syncGuestField);
+      });
+      syncGuestField();
 
       function formatWishTime(raw) {
         if (!raw) return '';
@@ -2081,7 +2482,7 @@
 
       function createWishElement(item) {
         const article = document.createElement('article');
-        article.className = 'card-dark wish-card';
+        article.className = 'glass-dark wish-card';
 
         const msg = document.createElement('p');
         msg.className = 'wish-message';
@@ -2108,7 +2509,7 @@
       function renderStatus(text) {
         grid.innerHTML = '';
         const p = document.createElement('p');
-        p.className = 'card-dark wishes-status';
+        p.className = 'glass-dark wishes-status';
         p.textContent = text;
         grid.appendChild(p);
       }
@@ -2175,139 +2576,45 @@
           return;
         }
 
-        const btnSpan = submitBtn.querySelector('span');
-        const originalLabel = btnSpan ? btnSpan.textContent : 'Kirim Ucapan';
-        submitBtn.disabled = true;
-        if (btnSpan) btnSpan.textContent = 'Mengirim...';
-        notice.classList.remove('is-shown');
-
-        try {
-          await postToSheet({
-            nama: nama,
-            status: '',
-            jumlah: '',
-            ucapan: ucapan
-          });
-
-          form.reset();
-          notice.textContent = 'Terima kasih, ' + nama + '. Ucapan & doa restu Anda berhasil dikirim.';
-          notice.classList.add('is-shown');
-          await loadWishes();
-        } catch (err) {
-          notice.textContent = 'Maaf, terjadi kendala saat mengirim ucapan. Silakan coba lagi.';
-          notice.classList.add('is-shown');
-        } finally {
-          submitBtn.disabled = false;
-          if (btnSpan) btnSpan.textContent = originalLabel;
-        }
-      });
-
-      return loadWishes;
-    })();
-
-    // 7. RSVP Form (Kirim ke Google Sheets)
-    (function initRSVP() {
-      const form = document.getElementById('rsvp-form');
-      const nameInput = document.getElementById('rsvp-name');
-      const guestsGroup = document.getElementById('rsvp-guests-group');
-      const guestsSelect = document.getElementById('rsvp-guests');
-      const submitBtn = document.getElementById('btn-submit-rsvp');
-      const notice = document.getElementById('rsvp-notice');
-      const radios = form.querySelectorAll('input[name="attendance"]');
-
-      function syncGuestVisibility() {
-        const selected = form.querySelector('input[name="attendance"]:checked');
-        const isAttending = !selected || selected.value === 'Hadir';
-        guestsGroup.style.display = isAttending ? 'block' : 'none';
-      }
-
-      radios.forEach(function (radio) {
-        radio.addEventListener('change', syncGuestVisibility);
-      });
-
-      form.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        const nama = nameInput.value.trim();
-        if (!nama) {
-          nameInput.focus();
-          return;
-        }
-        const status = form.querySelector('input[name="attendance"]:checked').value;
+        const status = form.querySelector('input[name="status"]:checked').value;
         const jumlah = status === 'Hadir' ? Number(guestsSelect.value) : 0;
 
         const btnSpan = submitBtn.querySelector('span');
-        const originalLabel = btnSpan ? btnSpan.textContent : 'Kirim Konfirmasi';
+        const originalLabel = btnSpan ? btnSpan.textContent : 'Kirim Ucapan & Konfirmasi';
         submitBtn.disabled = true;
         if (btnSpan) btnSpan.textContent = 'Mengirim...';
         notice.classList.remove('is-shown');
 
         try {
-          await postToSheet({
-            nama: nama,
-            status: status,
-            jumlah: jumlah,
-            ucapan: ''
+          const response = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+              nama: nama,
+              status: status,
+              jumlah: jumlah,
+              ucapan: ucapan
+            }),
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' }
           });
 
+          if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+          }
+
           form.reset();
-          syncGuestVisibility();
+          syncGuestField();
           notice.textContent = status === 'Hadir'
-            ? 'Terima kasih, ' + nama + '. Konfirmasi kehadiran Anda (' + jumlah + ' orang) berhasil dikirim.'
-            : 'Terima kasih, ' + nama + '. Konfirmasi ketidakhadiran Anda berhasil dicatat.';
+            ? 'Terima kasih, ' + nama + '. Konfirmasi kehadiran (' + jumlah + ' orang) dan ucapan Anda berhasil dikirim.'
+            : 'Terima kasih, ' + nama + '. Ucapan & doa restu Anda berhasil dikirim.';
           notice.classList.add('is-shown');
-          refreshWishes();
+          await loadWishes();
         } catch (err) {
-          notice.textContent = 'Maaf, terjadi kendala saat mengirim konfirmasi. Silakan coba lagi.';
+          notice.textContent = 'Maaf, terjadi kendala saat mengirim data. Silakan coba lagi.';
           notice.classList.add('is-shown');
         } finally {
           submitBtn.disabled = false;
           if (btnSpan) btnSpan.textContent = originalLabel;
         }
-      });
-    })();
-
-    // 8. Salin Nomor Rekening (Amplop Digital)
-    (function initCopyButtons() {
-      const buttons = document.querySelectorAll('.btn-copy-account');
-
-      function fallbackCopy(text) {
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        temp.setAttribute('readonly', '');
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-      }
-
-      buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const text = btn.getAttribute('data-copy');
-          const labelSpan = btn.querySelector('span');
-          const originalText = 'Salin Nomor Rekening';
-
-          function onSuccess() {
-            btn.classList.add('is-copied');
-            if (labelSpan) labelSpan.textContent = 'Berhasil disalin';
-            showToast('Berhasil disalin');
-            setTimeout(function () {
-              btn.classList.remove('is-copied');
-              if (labelSpan) labelSpan.textContent = originalText;
-            }, 2200);
-          }
-
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(onSuccess).catch(function () {
-              fallbackCopy(text);
-              onSuccess();
-            });
-          } else {
-            fallbackCopy(text);
-            onSuccess();
-          }
-        });
       });
     })();
   </script>
